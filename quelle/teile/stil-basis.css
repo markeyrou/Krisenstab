@@ -1,0 +1,487 @@
+/* ===== STIL-BASIS (Agent art-direction) – gemeinsames Aussehen: „Stabskarte bei Nacht“ =====
+   Variablen --ks-*, Klassen ks-*. Benutzung: siehe STIL.md. Andere Agenten ändern hier nichts. */
+
+:root {
+  /* Flächen: Tintenblau, von tief nach hell */
+  --ks-grund: #0b121c;
+  --ks-flaeche: #151f2d;
+  --ks-flaeche-2: #1d2a3b;
+  --ks-flaeche-3: #283850;
+  --ks-linie: #34465e;
+  --ks-linie-hell: #4d627e;
+  /* Text */
+  --ks-text: #f1f4f8;
+  --ks-text-2: #c0cbd8;
+  --ks-text-3: #9aaabd;
+  /* Akzent Gold (Hauptaktion, Auswahl im Panel, Sterne) */
+  --ks-gold: #f3c33a;
+  --ks-gold-hell: #ffd96a;
+  --ks-gold-tief: #c99a15;
+  --ks-auf-gold: #1c1503;
+  /* Seiten */
+  --ks-ua: #1e4482;            /* Kartenfläche Ukraine */
+  --ks-ua-hell: #7fb2ff;       /* Blau als Text/Linie auf dunklem Grund */
+  --ks-ua-marke: #2f6bd6;      /* Körper der Einheiten-Marke, Balken */
+  --ks-ua-tief: #17335f;
+  --ks-ru: #7d3531;            /* Kartenfläche Russland */
+  --ks-ru-hell: #f0958a;
+  --ks-ru-marke: #b5443d;
+  --ks-ru-tief: #4f2220;
+  --ks-ru-rand: #f1d5d0;
+  /* Karte */
+  --ks-neutral: #263242;
+  --ks-neutral-hell: #303e50;
+  --ks-meer: #08101c;
+  --ks-meer-linie: rgba(127, 170, 230, 0.055);
+  --ks-grenze: rgba(214, 226, 242, 0.42);
+  --ks-grenze-land: #46566b;
+  --ks-front: #ffe9a3;
+  --ks-front-schein: #ff9c33;
+  --ks-auswahl: #ffffff;
+  --ks-ziel-bewegen: #5fe0b0;
+  --ks-ziel-angriff: #ff8b4a;
+  --ks-fluss: #3f6fa8;
+  --ks-meer-textur:
+    radial-gradient(120% 90% at 55% 45%, rgba(40, 80, 140, 0.16), transparent 70%),
+    repeating-linear-gradient(0deg, var(--ks-meer-linie) 0 1px, transparent 1px 6px),
+    repeating-linear-gradient(90deg, rgba(127, 170, 230, 0.04) 0 1px, transparent 1px 96px),
+    repeating-linear-gradient(0deg, rgba(127, 170, 230, 0.04) 0 1px, transparent 1px 96px),
+    var(--ks-meer);
+  /* Zustand */
+  --ks-gut: #6fd69a;
+  --ks-gut-flaeche: #12301f;
+  --ks-schlecht: #ff9486;
+  --ks-schlecht-flaeche: #3a1a19;
+  --ks-gefahr: #a83e38;
+  --ks-gefahr-hell: #c24d46;
+  --ks-fokus: #ffffff;
+  /* Schrift */
+  --ks-schrift-familie: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif;
+  --ks-titel-familie: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, Gelasio, "Noto Serif", serif;
+  --ks-s-klein: 0.85rem;       /* kleinste erlaubte Größe */
+  --ks-s-normal: 1rem;
+  --ks-s-gross: 1.25rem;       /* wichtige Zahlen mindestens so groß */
+  --ks-s-zahl: 1.5rem;
+  --ks-s-titel: 1.7rem;
+  --ks-s-riesig: 2.6rem;
+  /* Abstände */
+  --ks-a1: 0.25rem;
+  --ks-a2: 0.5rem;
+  --ks-a3: 0.75rem;
+  --ks-a4: 1rem;
+  --ks-a5: 1.5rem;
+  --ks-a6: 2rem;
+  --ks-a7: 3rem;
+  /* Radien: klein für Marken, mittel für Knöpfe, groß für Fenster */
+  --ks-r1: 6px;
+  --ks-r2: 10px;
+  --ks-r3: 14px;
+  --ks-r4: 20px;
+  --ks-rund: 999px;
+  /* Schatten */
+  --ks-kante: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --ks-schatten-1: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --ks-schatten-2: 0 10px 28px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  --ks-schatten-3: 0 28px 80px rgba(0, 0, 0, 0.7), 0 6px 18px rgba(0, 0, 0, 0.5);
+  /* Maße und Tempo */
+  --ks-knopf-hoehe: max(52px, 2.9rem);
+  --ks-tempo: 140ms;
+  --ks-tempo-lang: 320ms;
+  --ks-kurve: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Grundlage ---------- */
+html { font-size: 18px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html[data-schrift="gross"] { font-size: 20px; }
+html[data-schrift="riesig"] { font-size: 23px; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ks-grund);
+  color: var(--ks-text);
+  font-family: var(--ks-schrift-familie);
+  font-size: var(--ks-s-normal);
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-color: var(--ks-linie-hell) transparent;
+}
+[hidden] { display: none !important; }
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, p { margin: 0; }
+::selection { background: var(--ks-gold); color: var(--ks-auf-gold); }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ks-fokus); outline-offset: 3px; border-radius: var(--ks-r1); }
+svg :focus-visible { outline: none; stroke: var(--ks-fokus); stroke-width: 4px; }
+
+/* ---------- Text ---------- */
+.ks-titel { font-family: var(--ks-titel-familie); font-size: var(--ks-s-titel); font-weight: 600; line-height: 1.15; letter-spacing: 0.005em; }
+.ks-titel-riesig { font-family: var(--ks-titel-familie); font-size: var(--ks-s-riesig); font-weight: 600; line-height: 1.05; letter-spacing: -0.01em; }
+.ks-untertitel { font-size: var(--ks-s-gross); font-weight: 650; line-height: 1.25; }
+.ks-text { color: var(--ks-text-2); max-width: 34em; }
+.ks-klein { font-size: var(--ks-s-klein); }
+.ks-leise { color: var(--ks-text-3); }
+.ks-zahl { font-size: var(--ks-s-zahl); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ks-zahl-gross { font-size: var(--ks-s-riesig); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.ks-gold { color: var(--ks-gold); }
+.ks-plus { color: var(--ks-gut); }
+.ks-minus { color: var(--ks-schlecht); }
+.ks-farbe-ua { color: var(--ks-ua-hell); }
+.ks-farbe-ru { color: var(--ks-ru-hell); }
+.ks-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Anordnung ---------- */
+.ks-reihe { display: flex; align-items: center; gap: var(--ks-a3); flex-wrap: wrap; }
+.ks-reihe-eng { gap: var(--ks-a2); }
+.ks-reihe-weit { justify-content: space-between; }
+.ks-stapel { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-stapel-weit { gap: var(--ks-a5); }
+.ks-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--ks-a4); }
+.ks-fuellt { flex: 1 1 auto; min-width: 0; }
+.ks-trenner { height: 1px; border: 0; margin: var(--ks-a2) 0; background: var(--ks-linie); }
+
+/* ---------- Knopf ---------- */
+.ks-knopf {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ks-a2);
+  min-height: var(--ks-knopf-hoehe); min-width: var(--ks-knopf-hoehe);
+  padding: 0.35rem 1.3rem;
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-r2);
+  background: linear-gradient(180deg, #31445f, var(--ks-flaeche-3));
+  color: var(--ks-text);
+  font-size: var(--ks-s-normal); font-weight: 650; line-height: 1.15; text-align: center; text-decoration: none;
+  box-shadow: var(--ks-kante), var(--ks-schatten-1);
+  cursor: pointer; user-select: none; touch-action: manipulation;
+  transition: background-color var(--ks-tempo), border-color var(--ks-tempo), filter var(--ks-tempo), transform var(--ks-tempo);
+}
+.ks-knopf:hover { filter: brightness(1.14); }
+.ks-knopf:active { transform: translateY(1px); filter: brightness(0.94); }
+.ks-knopf svg { flex: none; }
+.ks-knopf-haupt {
+  border-color: var(--ks-gold-hell);
+  background: linear-gradient(180deg, #f8d055, #e6b01f);
+  color: var(--ks-auf-gold);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 2px 0 #8a6808, 0 8px 22px rgba(243, 195, 58, 0.18);
+}
+.ks-knopf-haupt:hover { filter: brightness(1.07); }
+.ks-knopf-ruhig { background: transparent; border-color: var(--ks-linie); box-shadow: none; color: var(--ks-text-2); }
+.ks-knopf-ruhig:hover { background: var(--ks-flaeche-2); color: var(--ks-text); filter: none; }
+.ks-knopf-gefahr { border-color: var(--ks-gefahr-hell); background: linear-gradient(180deg, #b6453f, var(--ks-gefahr)); color: #ffffff; }
+.ks-knopf-gross { min-height: max(60px, 3.4rem); padding-inline: 1.8rem; font-size: var(--ks-s-gross); border-radius: var(--ks-r3); }
+.ks-knopf-rund { padding: 0; border-radius: var(--ks-rund); font-size: var(--ks-s-gross); }
+.ks-knopf-block { display: flex; width: 100%; }
+.ks-knopf-zweizeilig { flex-direction: column; gap: 0.1rem; padding-block: 0.5rem; }
+.ks-knopf-neben { font-size: var(--ks-s-klein); font-weight: 500; opacity: 0.86; }
+.ks-knopf:disabled, .ks-knopf[aria-disabled="true"], .ks-knopf.ks-gesperrt {
+  border: 1px dashed var(--ks-linie-hell); background: var(--ks-flaeche-2); color: var(--ks-text-3);
+  box-shadow: none; cursor: not-allowed; filter: none; transform: none;
+}
+
+/* ---------- Kachel / Panel ---------- */
+.ks-kachel {
+  padding: var(--ks-a4);
+  border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche);
+  box-shadow: var(--ks-kante);
+}
+.ks-kachel-2 { background: var(--ks-flaeche-2); }
+.ks-panel {
+  padding: var(--ks-a4);
+  border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: linear-gradient(180deg, #19253500, #0b121c55), var(--ks-flaeche);
+  box-shadow: var(--ks-kante), var(--ks-schatten-2);
+}
+.ks-kachel-kopf { display: flex; align-items: center; justify-content: space-between; gap: var(--ks-a3); margin-bottom: var(--ks-a3); }
+.ks-kachel-titel { font-family: var(--ks-titel-familie); font-size: var(--ks-s-gross); font-weight: 600; line-height: 1.2; }
+
+/* Auswahl-Kachel: große antippbare Option (Szenario, Schwierigkeit, Ereignis-Option) */
+.ks-wahl {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--ks-a1);
+  width: 100%; min-height: var(--ks-knopf-hoehe); padding: var(--ks-a3) var(--ks-a4);
+  border: 2px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-2); color: var(--ks-text); text-align: left; cursor: pointer;
+  transition: border-color var(--ks-tempo), background-color var(--ks-tempo);
+}
+.ks-wahl:hover { border-color: var(--ks-linie-hell); background: var(--ks-flaeche-3); }
+.ks-wahl[aria-pressed="true"], .ks-wahl[aria-checked="true"], .ks-wahl.ks-aktiv {
+  border-color: var(--ks-gold); background: linear-gradient(180deg, #3a3520, #2a2a22);
+  box-shadow: inset 0 0 0 1px rgba(243, 195, 58, 0.35);
+}
+.ks-wahl-titel { font-size: var(--ks-s-gross); font-weight: 650; line-height: 1.2; }
+.ks-wahl-text { font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.ks-wahl:disabled, .ks-wahl[aria-disabled="true"] { border-style: dashed; cursor: not-allowed; }
+.ks-wahl:disabled .ks-wahl-titel, .ks-wahl[aria-disabled="true"] .ks-wahl-titel { color: var(--ks-text-3); }
+
+/* Umschalter mit 2–3 festen Stufen (Schriftgröße, Ton) */
+.ks-segment { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--ks-linie); border-radius: var(--ks-r3); background: var(--ks-grund); }
+.ks-segment > button {
+  min-height: calc(var(--ks-knopf-hoehe) - 8px); padding: 0 1.1rem; border: 0; border-radius: var(--ks-r2);
+  background: transparent; color: var(--ks-text-2); font-weight: 600; cursor: pointer;
+}
+.ks-segment > button:hover { background: var(--ks-flaeche-2); }
+.ks-segment > button[aria-pressed="true"] { background: var(--ks-gold); color: var(--ks-auf-gold); }
+
+/* Eingabe (Seed, Spielstand-Text) */
+.ks-eingabe {
+  width: 100%; min-height: var(--ks-knopf-hoehe); padding: 0.6rem 0.9rem;
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-r2);
+  background: var(--ks-grund); color: var(--ks-text);
+}
+.ks-eingabe::placeholder { color: var(--ks-text-3); opacity: 1; }
+.ks-eingabe:focus-visible { outline-offset: 1px; border-color: var(--ks-gold); }
+
+/* ---------- Kennzahl ---------- */
+.ks-leiste {
+  display: flex; align-items: stretch; gap: var(--ks-a2);
+  padding: var(--ks-a2) var(--ks-a3);
+  border-bottom: 1px solid var(--ks-linie);
+  background: linear-gradient(180deg, #1a2638, var(--ks-flaeche));
+  box-shadow: var(--ks-schatten-2);
+}
+.ks-kennzahl {
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "symbol zahl" "symbol wort" "balken balken";
+  column-gap: var(--ks-a2); align-items: center; align-content: start;
+  min-width: 6.4rem; padding: var(--ks-a2) var(--ks-a3);
+  border-radius: var(--ks-r2);
+}
+button.ks-kennzahl { border: 0; background: transparent; text-align: left; cursor: pointer; }
+button.ks-kennzahl:hover { background: var(--ks-flaeche-2); }
+.ks-kennzahl-symbol { grid-area: symbol; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; color: var(--ks-gold); }
+.ks-kennzahl-zahl { grid-area: zahl; align-self: end; font-size: var(--ks-s-zahl); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ks-kennzahl-wort { grid-area: wort; align-self: start; font-size: var(--ks-s-klein); color: var(--ks-text-2); line-height: 1.2; white-space: nowrap; }
+.ks-kennzahl-delta { margin-left: 0.35em; font-size: var(--ks-s-klein); font-weight: 650; }
+.ks-kennzahl > .ks-balken { grid-area: balken; margin-top: 0.35rem; }
+.ks-kennzahl-warnung .ks-kennzahl-zahl, .ks-kennzahl-warnung .ks-kennzahl-symbol { color: var(--ks-schlecht); }
+
+/* ---------- Balken:  <span class="ks-balken" style="--ks-wert:62"></span> ---------- */
+.ks-balken { display: block; position: relative; height: 0.45rem; min-width: 3rem; border-radius: var(--ks-rund); background: #0a0f17; box-shadow: inset 0 0 0 1px var(--ks-linie); overflow: hidden; }
+.ks-balken::before {
+  content: ""; position: absolute; inset: 0 auto 0 0;
+  width: calc(var(--ks-wert, 0) * 1%); max-width: 100%;
+  border-radius: inherit; background: var(--ks-balken-farbe, var(--ks-gold));
+  transition: width var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-balken-hoch { height: 0.8rem; }
+.ks-balken-ua { --ks-balken-farbe: var(--ks-ua-hell); }
+.ks-balken-ru { --ks-balken-farbe: var(--ks-ru-hell); }
+.ks-balken-gut { --ks-balken-farbe: var(--ks-gut); }
+.ks-balken-schlecht { --ks-balken-farbe: var(--ks-schlecht); }
+/* Kräftevergleich: links eigene Seite, rechts Gegner */
+.ks-balken-duell { background: var(--ks-ru-marke); box-shadow: none; }
+.ks-balken-duell::before { border-radius: 0; border-right: 3px solid var(--ks-grund); background: var(--ks-ua-marke); }
+
+/* ---------- Chip ---------- */
+.ks-chip {
+  display: inline-flex; align-items: center; gap: 0.4em;
+  min-height: 1.9rem; padding: 0.15rem 0.75rem;
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-rund);
+  background: var(--ks-flaeche-2); color: var(--ks-text);
+  font-size: var(--ks-s-klein); font-weight: 600; line-height: 1.2; white-space: nowrap;
+}
+.ks-chip svg { flex: none; }
+.ks-chip-ua { border-color: var(--ks-ua-marke); background: var(--ks-ua-tief); color: #dce9ff; }
+.ks-chip-ru { border-color: var(--ks-ru-marke); background: var(--ks-ru-tief); color: #ffe1dc; }
+.ks-chip-gold { border-color: var(--ks-gold-tief); background: #33290d; color: var(--ks-gold-hell); }
+.ks-chip-gut { border-color: #2f7a52; background: var(--ks-gut-flaeche); color: var(--ks-gut); }
+.ks-chip-schlecht { border-color: #8f3d37; background: var(--ks-schlecht-flaeche); color: var(--ks-schlecht); }
+.ks-chip-leer { border-style: dashed; background: transparent; color: var(--ks-text-3); }
+
+/* ---------- Dialog ---------- */
+.ks-schicht, .ks-dialog-schicht {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: var(--ks-a4);
+  background: rgba(4, 8, 14, 0.72);
+  animation: ks-ein-blenden var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-dialog {
+  display: flex; flex-direction: column;
+  width: min(34rem, 100%); max-height: min(92vh, 100%);
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-r4);
+  background: var(--ks-flaeche);
+  box-shadow: var(--ks-kante), var(--ks-schatten-3);
+  overflow: hidden;
+  animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-dialog-breit { width: min(48rem, 100%); }
+.ks-dialog-kopf {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--ks-a3);
+  padding: var(--ks-a3) var(--ks-a3) var(--ks-a3) var(--ks-a5);
+  border-bottom: 1px solid var(--ks-linie);
+  background: linear-gradient(180deg, #1c2a3e, var(--ks-flaeche));
+}
+.ks-dialog-titel, .ks-dialog-kopf > h2 { font-family: var(--ks-titel-familie); font-size: var(--ks-s-titel); font-weight: 600; line-height: 1.15; }
+.ks-dialog-zu { flex: none; padding: 0; border-radius: var(--ks-rund); }
+.ks-dialog:focus-visible { outline-offset: -3px; border-radius: var(--ks-r4); }
+body.ks-dialog-offen { overflow: hidden; }
+.ks-dialog-inhalt { flex: 1 1 auto; min-height: 0; padding: var(--ks-a4) var(--ks-a5); overflow-y: auto; overscroll-behavior: contain; }
+.ks-dialog-fuss {
+  display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-a3);
+  padding: var(--ks-a3) var(--ks-a5) var(--ks-a4);
+  border-top: 1px solid var(--ks-linie); background: #111a26;
+}
+
+/* ---------- Toast / Meldung ---------- */
+.ks-toasts { position: fixed; z-index: 90; top: var(--ks-toast-oben, 5.6rem); left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: var(--ks-a2); width: min(32rem, calc(100% - 1.5rem)); pointer-events: none; }
+.ks-toast, .ks-meldung {
+  display: flex; align-items: center; gap: var(--ks-a3);
+  padding: var(--ks-a3) var(--ks-a4);
+  border: 1px solid var(--ks-linie-hell); border-left: 6px solid var(--ks-text-3); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2); color: var(--ks-text);
+  font-weight: 550; line-height: 1.3;
+}
+.ks-toast { box-shadow: var(--ks-schatten-2); pointer-events: auto; animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve); }
+.ks-toast svg, .ks-meldung svg { flex: none; }
+.ks-toast-gut, .ks-meldung-gut { border-color: #2f7a52; border-left-color: var(--ks-gut); background: var(--ks-gut-flaeche); }
+.ks-toast-schlecht, .ks-meldung-schlecht { border-color: #8f3d37; border-left-color: var(--ks-schlecht); background: var(--ks-schlecht-flaeche); }
+.ks-toast-neutral, .ks-meldung-neutral { border-left-color: var(--ks-ua-hell); }
+.ks-meldung-tipp { border-color: var(--ks-gold-tief); border-left-color: var(--ks-gold); background: #2b250f; }
+
+/* ---------- Einheiten-Marke (HTML): Spielstein mit Symbol, großer Stärke, Sternen ----------
+   <span class="ks-marke ks-marke-ua"><span class="ks-marke-symbol">…svg…</span>
+     <span class="ks-marke-staerke">8</span><span class="ks-marke-sterne" data-erfahrung="2"></span></span> */
+.ks-marke {
+  --ks-marke-farbe: var(--ks-ua-marke); --ks-marke-rand: var(--ks-gold);
+  position: relative; flex: none;
+  display: inline-grid; grid-template-columns: auto 1fr; grid-template-rows: 1fr auto;
+  width: 4.4rem; height: 3.3rem;
+  border: 2px solid var(--ks-marke-rand); border-radius: var(--ks-r1);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.2)), var(--ks-marke-farbe);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 0 rgba(0, 0, 0, 0.55), 0 5px 12px rgba(0, 0, 0, 0.45);
+  vertical-align: middle;
+  transition: transform var(--ks-tempo) var(--ks-kurve), filter var(--ks-tempo), box-shadow var(--ks-tempo);
+}
+button.ks-marke { padding: 0; cursor: pointer; }
+.ks-marke-ua { --ks-marke-farbe: var(--ks-ua-marke); --ks-marke-rand: var(--ks-gold); }
+.ks-marke-ru { --ks-marke-farbe: var(--ks-ru-marke); --ks-marke-rand: var(--ks-ru-rand); }
+.ks-marke-symbol { display: grid; place-items: center; padding-left: 0.3rem; color: #ffffff; }
+.ks-marke-symbol svg { width: 1.7rem; height: 1.7rem; }
+.ks-marke-staerke { display: grid; place-items: center; padding-right: 0.15rem; font-size: 1.6rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.ks-marke-sterne {
+  grid-column: 1 / -1; display: block; height: 0.95rem;
+  border-radius: 0 0 3px 3px; background: rgba(5, 9, 15, 0.62);
+  font-size: 0.85rem; line-height: 0.95rem; letter-spacing: 0.22em; text-align: center; text-indent: 0.22em;
+  color: var(--ks-gold-hell);
+}
+.ks-marke-sterne::before { content: ""; }
+.ks-marke-sterne::after { content: "★★★"; color: rgba(255, 255, 255, 0.22); }
+.ks-marke-sterne[data-erfahrung="1"]::before { content: "★"; }
+.ks-marke-sterne[data-erfahrung="1"]::after { content: "★★"; }
+.ks-marke-sterne[data-erfahrung="2"]::before { content: "★★"; }
+.ks-marke-sterne[data-erfahrung="2"]::after { content: "★"; }
+.ks-marke-sterne[data-erfahrung="3"]::before { content: "★★★"; }
+.ks-marke-sterne[data-erfahrung="3"]::after { content: ""; }
+.ks-marke-klein { width: 3.6rem; height: 2.7rem; }
+.ks-marke-klein .ks-marke-symbol svg { width: 1.3rem; height: 1.3rem; }
+.ks-marke-klein .ks-marke-staerke { font-size: 1.3rem; }
+.ks-marke-klein .ks-marke-sterne { height: 0.8rem; line-height: 0.8rem; }
+/* Zustände */
+.ks-marke-gewaehlt { transform: translateY(-3px); box-shadow: 0 0 0 3px var(--ks-auswahl), 0 8px 18px rgba(0, 0, 0, 0.6); }
+.ks-marke-fertig { filter: saturate(0.2) brightness(0.72); box-shadow: 0 1px 0 rgba(0, 0, 0, 0.5); }
+/* schwach (Stärke 1–3): Zahl rot auf dunklem Feld */
+.ks-marke-schwach .ks-marke-staerke { margin: 0.2rem 0.2rem 0.2rem 0; padding: 0; border-radius: 4px; background: rgba(5, 9, 15, 0.62); color: var(--ks-schlecht); text-shadow: none; }
+/* Stapelzähler an der Ecke oben rechts: „×3“ */
+.ks-marke-anzahl {
+  position: absolute; top: -0.7rem; right: -0.75rem; min-width: 1.5rem; padding: 0 0.3rem;
+  border: 2px solid var(--ks-marke-rand); border-radius: var(--ks-rund); background: var(--ks-grund); color: var(--ks-text);
+  font-size: var(--ks-s-klein); font-weight: 700; line-height: 1.25rem; text-align: center;
+}
+/* Zeile im Panel: Marke + Name + Typ */
+.ks-marke-zeile {
+  display: flex; align-items: center; gap: var(--ks-a3); width: 100%;
+  min-height: var(--ks-knopf-hoehe); padding: var(--ks-a2) var(--ks-a3) var(--ks-a2) var(--ks-a2);
+  border: 2px solid transparent; border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2); color: var(--ks-text); text-align: left;
+}
+button.ks-marke-zeile { cursor: pointer; }
+button.ks-marke-zeile:hover { background: var(--ks-flaeche-3); }
+.ks-marke-zeile[aria-pressed="true"], .ks-marke-zeile.ks-aktiv { border-color: var(--ks-gold); background: #2a2a22; }
+.ks-marke-name { display: block; font-weight: 650; line-height: 1.2; }
+.ks-marke-info { display: block; font-size: var(--ks-s-klein); color: var(--ks-text-2); line-height: 1.25; }
+
+/* ---------- Einheiten-Marke (SVG, auf der Karte) ----------
+   <g class="ks-smarke ks-smarke-ua"><rect class="ks-smarke-koerper" …/><text class="ks-smarke-zahl">8</text></g> */
+.ks-smarke { cursor: pointer; }
+.ks-smarke-koerper { fill: var(--ks-ua-marke); stroke: var(--ks-gold); stroke-width: 2px; vector-effect: non-scaling-stroke; paint-order: stroke; }
+.ks-smarke-schatten { fill: rgba(0, 0, 0, 0.5); }
+.ks-smarke-ua .ks-smarke-koerper { fill: var(--ks-ua-marke); stroke: var(--ks-gold); }
+.ks-smarke-ru .ks-smarke-koerper { fill: var(--ks-ru-marke); stroke: var(--ks-ru-rand); }
+.ks-smarke-fuss { fill: rgba(5, 9, 15, 0.62); }
+.ks-smarke-symbol { color: #ffffff; fill: none; stroke: #ffffff; }
+.ks-smarke-zahl { fill: #ffffff; font-family: var(--ks-schrift-familie); font-weight: 800; font-variant-numeric: tabular-nums; text-anchor: middle; dominant-baseline: central; }
+.ks-smarke-sterne { fill: var(--ks-gold-hell); font-family: var(--ks-schrift-familie); text-anchor: middle; dominant-baseline: central; }
+.ks-smarke-gewaehlt .ks-smarke-koerper { stroke: var(--ks-auswahl); stroke-width: 4px; }
+.ks-smarke-fertig { filter: saturate(0.2) brightness(0.72); }
+.ks-smarke-feld { display: none; fill: rgba(5, 9, 15, 0.62); }
+.ks-smarke-schwach .ks-smarke-feld { display: inline; }
+.ks-smarke-schwach .ks-smarke-zahl { fill: var(--ks-schlecht); }
+
+/* ---------- Karte (SVG-Klassen; Farben nur über die Variablen) ---------- */
+.ks-karte {
+  position: relative; overflow: hidden;
+  background: var(--ks-meer-textur);
+}
+.ks-karte svg { display: block; width: 100%; height: 100%; }
+.ks-k-land { fill: var(--ks-neutral); stroke: var(--ks-grenze-land); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.ks-k-region { fill: var(--ks-neutral-hell); stroke: var(--ks-grenze); stroke-width: 1px; vector-effect: non-scaling-stroke; stroke-linejoin: round; cursor: pointer; transition: fill var(--ks-tempo-lang) var(--ks-kurve); }
+.ks-k-ua { fill: var(--ks-ua); }
+.ks-k-ru { fill: var(--ks-ru); }
+.ks-k-ru-heimat { fill: var(--ks-ru-tief); }
+@media (hover: hover) { .ks-k-region:hover { filter: brightness(1.18); } }
+.ks-k-gewaehlt { stroke: var(--ks-auswahl); stroke-width: 3.5px; filter: brightness(1.22); }
+.ks-k-ziel-bewegen { stroke: var(--ks-ziel-bewegen); stroke-width: 3px; stroke-dasharray: 9 6; animation: ks-ziel-laufen 1.2s linear infinite; }
+.ks-k-ziel-angriff { stroke: var(--ks-ziel-angriff); stroke-width: 3px; stroke-dasharray: 9 6; animation: ks-ziel-laufen 0.9s linear infinite; }
+.ks-k-schimmer { fill: var(--ks-ziel-bewegen); fill-opacity: 0.2; stroke: none; pointer-events: none; }
+.ks-k-schimmer-angriff { fill: var(--ks-ziel-angriff); }
+.ks-k-front { fill: none; stroke: var(--ks-front); stroke-width: 2.5px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.ks-k-front-schein { fill: none; stroke: var(--ks-front-schein); stroke-width: 10px; stroke-opacity: 0.34; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; animation: ks-front-atmen 3.2s ease-in-out infinite; }
+.ks-k-fluss { fill: none; stroke: var(--ks-fluss); stroke-width: 1.5px; stroke-opacity: 0.7; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.ks-k-ort { fill: var(--ks-text); stroke: var(--ks-grund); stroke-width: 1.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
+.ks-k-name { fill: var(--ks-text); font-family: var(--ks-schrift-familie); font-weight: 650; text-anchor: middle; paint-order: stroke; stroke: rgba(6, 10, 16, 0.78); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.ks-k-landname { fill: #94a5ba; font-family: var(--ks-titel-familie); font-weight: 600; letter-spacing: 0.14em; text-anchor: middle; pointer-events: none; }
+.ks-k-meername { fill: #5f86bd; font-family: var(--ks-titel-familie); font-style: italic; letter-spacing: 0.1em; text-anchor: middle; pointer-events: none; }
+.ks-k-pfeil { fill: none; stroke: var(--ks-ziel-bewegen); stroke-width: 4px; stroke-linecap: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.ks-k-pfeil-angriff { stroke: var(--ks-ziel-angriff); }
+
+/* ---------- Gerüst (Klassen aus teile/geruest.html): Leiste oben, Karte füllt den Rest, Panel schwebt ---------- */
+.ks-app { min-height: 100vh; min-height: 100dvh; }
+.ks-bildschirm { min-height: 100vh; min-height: 100dvh; }
+.ks-spiel { position: relative; display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; height: 100dvh; overflow: hidden; }
+.ks-spiel > .ks-leiste { position: relative; z-index: 20; }
+.ks-kartenflaeche { position: relative; min-height: 0; overflow: hidden; background: var(--ks-meer-textur); touch-action: none; }
+.ks-kontext {
+  position: absolute; z-index: 30; right: var(--ks-a3); bottom: var(--ks-a3);
+  width: min(23rem, calc(100% - 1.5rem)); max-height: calc(100% - 6.5rem); overflow-y: auto; overscroll-behavior: contain;
+  padding: var(--ks-a4); border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche); box-shadow: var(--ks-kante), var(--ks-schatten-2);
+}
+.ks-berater { position: absolute; z-index: 25; left: var(--ks-a3); bottom: var(--ks-a3); width: min(30rem, calc(100% - 25.5rem)); }
+.ks-meldungsplatz { position: absolute; z-index: 40; top: var(--ks-toast-oben, 5.6rem); left: 50%; transform: translateX(-50%); width: min(32rem, calc(100% - 1.5rem)); pointer-events: none; }
+.ks-kontext:empty, .ks-berater:empty, .ks-meldungsplatz:empty { display: none; }
+
+/* ---------- Bewegung ---------- */
+@keyframes ks-ein-blenden { from { opacity: 0; } }
+@keyframes ks-ein-heben { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+@keyframes ks-front-atmen { 50% { stroke-opacity: 0.16; } }
+@keyframes ks-ziel-laufen { to { stroke-dashoffset: -30; } }
+html[data-animation="aus"] *, html[data-animation="aus"] *::before, html[data-animation="aus"] *::after { animation: none !important; transition: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 640px) {
+  .ks-leiste { gap: 0; padding: var(--ks-a1) var(--ks-a1); }
+  .ks-kennzahl { flex: 1 1 0; min-width: 0; grid-template-columns: 1fr; grid-template-areas: "zahl" "wort" "balken"; justify-items: center; padding: var(--ks-a1) 0.15rem; text-align: center; }
+  .ks-kennzahl-symbol { display: none; }
+  .ks-leiste .ks-kennzahl-delta { display: none; }
+  .ks-kennzahl-zahl { font-size: var(--ks-s-gross); }
+  .ks-kennzahl > .ks-balken { width: 80%; min-width: 0; }
+  .ks-schicht, .ks-dialog-schicht { place-items: end center; padding: 0; }
+  .ks-dialog, .ks-dialog-breit { width: 100%; max-height: 94vh; border-radius: var(--ks-r4) var(--ks-r4) 0 0; border-bottom: 0; }
+  .ks-dialog-kopf { padding-left: var(--ks-a4); }
+  .ks-dialog-inhalt { padding: var(--ks-a4); }
+  .ks-dialog-fuss { padding: var(--ks-a3) var(--ks-a4) var(--ks-a4); }
+  .ks-dialog-fuss > .ks-knopf { flex: 1 1 100%; }
+  .ks-titel-riesig { font-size: 2rem; }
+  .ks-kontext { left: 0; right: 0; bottom: 0; width: 100%; max-height: 52%; border-width: 1px 0 0; border-radius: var(--ks-r4) var(--ks-r4) 0 0; }
+  .ks-berater { left: var(--ks-a2); right: var(--ks-a2); bottom: auto; top: var(--ks-berater-oben, 5.2rem); width: auto; }
+}

@@ -1,0 +1,167 @@
+/* ===== UI-START: Startbildschirm, Auftakt, Endbildschirm (Präfix ks-start-) ===== */
+#ks-start, #ks-ende { position: relative; }
+.ks-start-rahmen { position: relative; min-height: 100%; }
+
+/* Hintergrund: abgedunkelte Europakarte */
+.ks-start-hg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--ks-meer); background-image: var(--ks-meer-textur); }
+.ks-start-hg svg { display: block; width: 100%; height: 100%; opacity: 0.42; }
+.ks-start-hg-land { fill: var(--ks-neutral); stroke: var(--ks-grenze-land); stroke-width: 1.2; stroke-linejoin: round; }
+.ks-start-hg-regionen path { stroke-width: 1.4; }
+.ks-start-hg-ende svg { opacity: 0.3; }
+
+/* Regionsflächen (Hintergrund und kleine Karten) */
+.ks-start-r-ua { fill: var(--ks-ua); stroke: var(--ks-grenze); stroke-width: 2; stroke-linejoin: round; }
+.ks-start-r-ru { fill: var(--ks-ru); stroke: var(--ks-grenze); stroke-width: 2; stroke-linejoin: round; }
+.ks-start-r-besetzt { fill: var(--ks-start-schraffur, var(--ks-ru)); }
+.ks-start-r-aus { fill: var(--ks-neutral-hell); stroke: var(--ks-grenze); stroke-width: 2; stroke-linejoin: round; }
+.ks-start-schraffur-grund { fill: var(--ks-ru); }
+.ks-start-schraffur-strich { fill: var(--ks-ru-tief); }
+
+/* Inhaltsspalte */
+.ks-start-seite {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; gap: var(--ks-a5);
+  width: min(64rem, 100%); margin: 0 auto; padding: var(--ks-a6) var(--ks-a6) var(--ks-a7);
+  min-height: 100vh;
+  background: color-mix(in srgb, var(--ks-grund) 80%, transparent);
+  box-shadow: var(--ks-schatten-3);
+}
+.ks-start-kopf { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-start-titel { text-transform: uppercase; letter-spacing: 0.06em; color: var(--ks-text); }
+.ks-start-unter { font-size: var(--ks-s-gross); color: var(--ks-text-2); max-width: 36em; line-height: 1.35; }
+.ks-start-hinweis {
+  display: flex; align-items: center; gap: var(--ks-a3);
+  padding: var(--ks-a3) var(--ks-a4);
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche); color: var(--ks-text); font-weight: 600;
+}
+.ks-start-hinweis svg { flex: none; color: var(--ks-ua-hell); }
+
+.ks-start-weiter { align-self: flex-start; min-width: min(100%, 22rem); }
+.ks-start-weiter-wort { display: inline-flex; align-items: center; gap: var(--ks-a2); }
+.ks-start-fehler { align-self: stretch; }
+
+.ks-start-abschnitt { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-start-schritt { display: flex; align-items: center; gap: var(--ks-a3); font-family: var(--ks-titel-familie); font-size: var(--ks-s-titel); font-weight: 600; line-height: 1.15; }
+.ks-start-nr {
+  display: inline-grid; place-items: center; flex: none;
+  width: 2.2rem; height: 2.2rem; border-radius: var(--ks-rund);
+  border: 1px solid var(--ks-linie-hell); background: var(--ks-flaeche-2);
+  font-family: var(--ks-schrift-familie); font-size: var(--ks-s-gross); font-weight: 700;
+}
+
+/* Szenario-Karten */
+.ks-start-szenarien { display: grid; grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr)); gap: var(--ks-a3); }
+.ks-start-szkarte { position: relative; flex-direction: row; align-items: center; gap: var(--ks-a4); padding: var(--ks-a3); }
+.ks-start-szbild { flex: none; width: 8.5rem; aspect-ratio: 789 / 536; border-radius: var(--ks-r2); background: var(--ks-meer); box-shadow: inset 0 0 0 1px var(--ks-linie); overflow: hidden; }
+.ks-start-mini { display: block; width: 100%; height: 100%; }
+.ks-start-sztext { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ks-a1); min-width: 0; padding-right: var(--ks-a5); }
+.ks-start-szkurz { color: var(--ks-text-2); line-height: 1.3; }
+.ks-start-szdauer { margin-top: var(--ks-a1); white-space: normal; }
+.ks-start-haken {
+  position: absolute; top: var(--ks-a2); right: var(--ks-a2);
+  display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: var(--ks-rund);
+  background: var(--ks-gold); color: var(--ks-auf-gold);
+}
+
+
+/* Schwierigkeit */
+.ks-start-stufen { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--ks-a3); }
+.ks-start-stufe { min-height: 5.2rem; justify-content: center; }
+.ks-start-stufentext { color: var(--ks-text-2); line-height: 1.3; }
+
+/* Start */
+.ks-start-los {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: var(--ks-a1);
+  margin: 0 calc(-1 * var(--ks-a6)); padding: var(--ks-a3) var(--ks-a6);
+  border-top: 1px solid var(--ks-linie); background: var(--ks-grund);
+}
+.ks-start-losknopf { width: min(100%, 26rem); min-height: 4rem; }
+.ks-start-loswort { font-size: var(--ks-s-zahl); font-weight: 750; }
+.ks-start-neben { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--ks-a3); }
+.ks-start-erweitert { display: flex; flex-direction: column; gap: var(--ks-a2); align-self: center; width: min(100%, 30rem); }
+.ks-start-erweitert[hidden] { display: none; }
+.ks-start-label { font-weight: 650; }
+.ks-start-tipp { align-self: center; max-width: 44rem; }
+
+/* ---------- Auftakt ---------- */
+.ks-start-auftakt { display: flex; flex-direction: column; gap: var(--ks-a4); }
+.ks-start-auftakt-datum { display: flex; align-items: center; gap: var(--ks-a2); color: var(--ks-text-2); font-weight: 650; }
+.ks-start-auftakt-text { font-size: var(--ks-s-gross); line-height: 1.45; }
+
+/* ---------- Ende ---------- */
+.ks-start-endkopf { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-start-endzeile { display: inline-flex; align-items: center; gap: var(--ks-a2); font-size: var(--ks-s-gross); font-weight: 700; }
+.ks-start-endzeile-sieg { color: var(--ks-gut); }
+.ks-start-endzeile-niederlage { color: var(--ks-schlecht); }
+.ks-start-endtitel { font-family: var(--ks-titel-familie); font-size: var(--ks-s-riesig); font-weight: 600; line-height: 1.05; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
+.ks-start-grund { color: var(--ks-text); }
+.ks-start-endtext { font-size: var(--ks-s-gross); line-height: 1.45; max-width: 38em; }
+
+.ks-start-wertung { display: grid; grid-template-columns: auto 1fr; gap: var(--ks-a4); align-items: stretch; }
+.ks-start-note {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 9rem; padding: var(--ks-a3) var(--ks-a5);
+  border: 2px solid var(--ks-linie-hell); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-2); box-shadow: var(--ks-kante);
+}
+.ks-start-notewort { color: var(--ks-text-2); font-weight: 650; }
+.ks-start-notebuchstabe { font-family: var(--ks-titel-familie); font-size: calc(var(--ks-s-riesig) * 1.9); font-weight: 700; line-height: 1; }
+.ks-start-punkte { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-start-punktezahl { display: flex; align-items: baseline; gap: var(--ks-a2); font-size: var(--ks-s-gross); font-weight: 650; }
+.ks-start-teile { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ks-start-teile li { display: flex; justify-content: space-between; gap: var(--ks-a4); padding: var(--ks-a1) 0; border-bottom: 1px solid var(--ks-linie); }
+.ks-start-teile li:last-child { border-bottom: 0; }
+.ks-start-teilwert { font-weight: 700; font-size: var(--ks-s-gross); }
+
+.ks-start-zahlen { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--ks-a3); }
+.ks-start-zahlkachel { display: flex; flex-direction: column; align-items: flex-start; gap: var(--ks-a1); }
+.ks-start-zahlsym { color: var(--ks-text-2); }
+.ks-start-zahlwort { color: var(--ks-text-2); line-height: 1.25; }
+
+.ks-start-grafiken { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ks-a3); }
+.ks-start-grafik { margin: 0; display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-start-grafik .ks-start-mini { aspect-ratio: 789 / 536; height: auto; border-radius: var(--ks-r2); background: var(--ks-meer); }
+.ks-start-kurve { display: block; width: 100%; flex: 1 1 auto; min-height: 9rem; }
+.ks-start-kurve-achse { stroke: var(--ks-linie-hell); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ks-start-kurve-schwelle { stroke: var(--ks-text-3); stroke-width: 1.5; stroke-dasharray: 6 5; vector-effect: non-scaling-stroke; }
+.ks-start-kurve-flaeche { fill: var(--ks-ua); opacity: 0.55; }
+.ks-start-kurve-linie { fill: none; stroke: var(--ks-ua-hell); stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ks-start-kurve-punkt { fill: var(--ks-ua-hell); stroke: var(--ks-grund); stroke-width: 2; }
+.ks-start-legende { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-a2); color: var(--ks-text-2); }
+.ks-start-fleck { display: inline-block; width: 0.9rem; height: 0.9rem; border-radius: 3px; box-shadow: inset 0 0 0 1px var(--ks-grenze); }
+.ks-start-fleck-ua { background: var(--ks-ua); }
+.ks-start-fleck-ru { background: var(--ks-ru); margin-left: var(--ks-a2); }
+.ks-start-endknoepfe {
+  position: sticky; bottom: 0; z-index: 2;
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-a3);
+  margin: 0 calc(-1 * var(--ks-a6)); padding: var(--ks-a3) var(--ks-a6);
+  border-top: 1px solid var(--ks-linie); background: var(--ks-grund);
+}
+
+/* ---------- Schmale Bildschirme ---------- */
+@media (max-width: 900px) {
+  .ks-start-seite { padding: var(--ks-a5) var(--ks-a4) var(--ks-a6); }
+  .ks-start-los, .ks-start-endknoepfe { margin: 0 calc(-1 * var(--ks-a4)); padding: var(--ks-a3) var(--ks-a4); }
+  .ks-start-zahlen { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .ks-start-seite { gap: var(--ks-a4); padding: var(--ks-a4) var(--ks-a3) var(--ks-a6); }
+  .ks-start-los, .ks-start-endknoepfe { margin: 0 calc(-1 * var(--ks-a3)); padding: var(--ks-a2) var(--ks-a3); }
+  .ks-start-titel { letter-spacing: 0.03em; }
+  /* Endtitel: am Handy kleiner, lange Wörter („Zurückgewonnen“) laufen sonst über den Rand */
+  .ks-start-endtitel { font-size: calc(var(--ks-s-titel) * 1.15); line-height: 1.1; }
+  .ks-start-unter { font-size: var(--ks-s-normal); }
+  .ks-start-szenarien { grid-template-columns: 1fr; }
+  .ks-start-szbild { width: 6.4rem; }
+  .ks-start-stufen { grid-template-columns: 1fr; }
+  .ks-start-stufe { min-height: var(--ks-knopf-hoehe); }
+  .ks-start-taste { display: none; }
+  .ks-start-neben > .ks-knopf { flex: 1 1 40%; }
+  .ks-start-wertung { grid-template-columns: 1fr; }
+  .ks-start-note { flex-direction: row; gap: var(--ks-a4); }
+  .ks-start-grafiken { grid-template-columns: 1fr; }
+  .ks-start-endknoepfe > .ks-knopf { flex: 1 1 40%; }
+  .ks-start-endknoepfe > .ks-knopf:first-child { flex-basis: 100%; }
+}

@@ -1,0 +1,75 @@
+/* ===== UI: Bauen, Stab, Ereignis (Agent ui-bauen, Klassen ks-bauen-…) ===== */
+.ks-bauen-dialog .ks-dialog-inhalt { padding-top: 0; }
+/* Neuzeichnen nach einem Kauf: nicht erneut einblenden */
+.ks-dialog.ks-bauen-ruhig, .ks-dialog-schicht:has(> .ks-bauen-ruhig) { animation: none; }
+
+/* Kopfbereich mit Geld/Rekruten und Meldung: bleibt beim Scrollen oben stehen */
+.ks-bauen-kasse {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; flex-direction: column; gap: var(--ks-a2);
+  margin: 0 calc(-1 * var(--ks-a5)) var(--ks-a2);
+  padding: var(--ks-a3) var(--ks-a5);
+  border-bottom: 1px solid var(--ks-linie);
+  background: var(--ks-flaeche);
+}
+.ks-bauen-kasse-zeile { margin: 0; font-size: var(--ks-s-normal); color: var(--ks-text-2); line-height: 2.2; }
+.ks-bauen-zahl { font-size: var(--ks-s-normal); color: var(--ks-text); vertical-align: middle; }
+.ks-bauen-zahl b, .ks-bauen-gross { font-size: var(--ks-s-gross); font-weight: 750; color: var(--ks-text); }
+.ks-bauen-meldung { margin: 0; font-size: var(--ks-s-normal); }
+
+.ks-bauen-abschnitt { margin: var(--ks-a4) 0 var(--ks-a2); font-size: var(--ks-s-normal); font-weight: 700; color: var(--ks-text); }
+.ks-bauen-hinweis, .ks-bauen-leer, .ks-bauen-bestellt { margin: var(--ks-a2) 0; color: var(--ks-text-2); font-size: var(--ks-s-normal); }
+.ks-bauen-bestellt { font-size: var(--ks-s-klein); }
+
+/* Kacheln */
+.ks-bauen-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ks-a3); }
+.ks-bauen-kachel { justify-content: flex-start; min-height: 9rem; gap: var(--ks-a2); }
+.ks-bauen-kachel-kopf { display: flex; align-items: center; gap: var(--ks-a2); width: 100%; }
+.ks-bauen-kachel-kopf .ks-wahl-titel { flex: 1 1 auto; }
+.ks-bauen-satz { flex: 1 1 auto; font-size: var(--ks-s-klein); line-height: 1.35; }
+.ks-bauen-preis { font-size: var(--ks-s-gross); font-weight: 750; color: var(--ks-text); }
+.ks-bauen-preis-klein { font-size: var(--ks-s-normal); font-weight: 650; color: var(--ks-text-2); }
+.ks-bauen-grund { font-size: var(--ks-s-klein); font-weight: 600; color: var(--ks-schlecht); line-height: 1.35; }
+.ks-wahl[aria-disabled="true"] .ks-bauen-grund { color: var(--ks-text-2); }
+
+/* Zeilen (Auffüllen, Mobilisierung) */
+.ks-bauen-zeilen { gap: var(--ks-a2); }
+.ks-bauen-zeile { display: flex; align-items: center; gap: var(--ks-a3); padding: var(--ks-a3) var(--ks-a4); }
+.ks-bauen-zeile-symbol { flex: none; display: inline-flex; color: var(--ks-ua-hell); }
+.ks-bauen-zeile-text { display: flex; flex-direction: column; gap: var(--ks-a1); }
+.ks-bauen-zeile-titel { font-size: var(--ks-s-normal); line-height: 1.3; }
+.ks-bauen-staerke { font-size: var(--ks-s-gross); font-weight: 750; white-space: nowrap; }
+.ks-bauen-zeile > .ks-knopf { flex: none; min-height: max(52px, var(--ks-knopf-hoehe)); }
+
+/* Regionswahl ohne gewählte Region */
+.ks-bauen-regionen { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--ks-a2); }
+.ks-bauen-region { min-height: 4rem; }
+
+/* Stab */
+.ks-bauen-stab { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--ks-a3); margin-top: var(--ks-a3); }
+.ks-bauen-stabkarte { min-height: 8rem; justify-content: space-between; gap: var(--ks-a3); }
+.ks-bauen-stabstatus { font-size: var(--ks-s-normal); color: var(--ks-text-2); line-height: 1.35; }
+.ks-bauen-offen { font-size: var(--ks-s-klein); }
+.ks-bauen-taste {
+  display: inline-block; padding: 0 var(--ks-a2); border: 1px solid currentColor; border-radius: var(--ks-r1);
+  font-size: var(--ks-s-klein); font-weight: 600; line-height: 1.4; color: inherit;
+}
+.ks-bauen-stabkarte .ks-bauen-taste { color: var(--ks-text-3); }
+
+/* Ereignis */
+.ks-bauen-unterzeile { margin: var(--ks-a3) 0 var(--ks-a2); color: var(--ks-text-2); font-size: var(--ks-s-klein); font-weight: 600; }
+.ks-bauen-ereignistext { margin: 0 0 var(--ks-a4); font-size: var(--ks-s-gross); line-height: 1.45; color: var(--ks-text); }
+.ks-bauen-optionen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ks-a4); padding-bottom: var(--ks-a2); }
+.ks-bauen-option { justify-content: flex-start; min-height: 9rem; gap: var(--ks-a3); padding: var(--ks-a4); }
+.ks-bauen-folgen { display: flex; flex-wrap: wrap; gap: var(--ks-a2); }
+.ks-bauen-nowrap { white-space: nowrap; }
+.ks-bauen-folge { border-radius: var(--ks-r2); font-size: var(--ks-s-normal); font-weight: 650; white-space: normal; text-align: left; }
+
+@media (max-width: 640px) {
+  .ks-bauen-kasse { margin-inline: calc(-1 * var(--ks-a4)); padding-inline: var(--ks-a4); }
+  .ks-bauen-raster, .ks-bauen-stab, .ks-bauen-optionen { grid-template-columns: 1fr; }
+  .ks-bauen-kachel, .ks-bauen-option, .ks-bauen-stabkarte { min-height: 0; }
+  .ks-bauen-zeile { flex-wrap: wrap; }
+  .ks-bauen-zeile > .ks-knopf { flex: 1 1 100%; }
+  .ks-bauen-taste { display: none; }
+}

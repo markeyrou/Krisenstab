@@ -1,0 +1,103 @@
+/* ===== UI-GEHEIMDIENST (Agent ui-geheimdienst): Dialog 'geheimdienst', Zielwahl-Band, Kartenzeichen ===== */
+
+/* ---------- Dialog ---------- */
+.ks-geheim-dialog.ks-dialog-breit { width: min(56rem, 100%); }
+.ks-geheim-dialog.ks-geheim-klein { width: min(32rem, 100%); }
+.ks-geheim-ergebnis { margin: 0 0 var(--ks-a4); }
+
+.ks-geheim-kopf {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--ks-a3) var(--ks-a5);
+  padding: var(--ks-a3) var(--ks-a4);
+  border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-2); box-shadow: var(--ks-kante);
+}
+.ks-geheim-punkte { display: flex; align-items: baseline; gap: var(--ks-a2); }
+.ks-geheim-zahl { font-size: var(--ks-s-riesig); font-weight: 700; line-height: 1; color: var(--ks-text); font-variant-numeric: tabular-nums; }
+.ks-geheim-wort { font-size: var(--ks-s-gross); font-weight: 600; color: var(--ks-text-2); }
+.ks-geheim-kopftext { display: flex; flex-direction: column; gap: 0.1rem; }
+.ks-geheim-frei { margin-left: auto; }
+
+.ks-geheim-abschnitt { margin: var(--ks-a5) 0 var(--ks-a3); }
+
+.ks-geheim-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(16.5rem, 1fr)); gap: var(--ks-a4); }
+.ks-geheim-karte { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-geheim-karte > .ks-geheim-knopf, .ks-geheim-karte > .ks-geheim-bestaetigung { margin-top: auto; }
+.ks-geheim-gesperrt { border-style: dashed; }
+.ks-geheim-gesperrt .ks-kachel-titel, .ks-geheim-gesperrt .ks-geheim-symbol { color: var(--ks-text-2); }
+.ks-geheim-kartenkopf { display: flex; align-items: center; gap: var(--ks-a3); }
+.ks-geheim-kartenkopf .ks-kachel-titel { margin: 0; }
+.ks-geheim-symbol {
+  flex: none; display: inline-grid; place-items: center;
+  width: 2.6rem; height: 2.6rem; border-radius: var(--ks-rund);
+  background: var(--ks-flaeche-3); color: var(--ks-ua-hell);
+}
+.ks-geheim-text { margin: 0; color: var(--ks-text); line-height: 1.4; }
+.ks-geheim-chips { margin: var(--ks-a1) 0; }
+.ks-geheim-zielart { margin: 0; display: flex; align-items: center; gap: var(--ks-a2); font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.ks-geheim-neben { margin: 0; font-size: var(--ks-s-klein); color: var(--ks-text-2); line-height: 1.35; }
+.ks-geheim-neben-aktiv { display: flex; align-items: flex-start; gap: var(--ks-a2); color: var(--ks-schlecht); font-weight: 600; }
+.ks-geheim-knopf { margin-top: var(--ks-a2); }
+.ks-geheim-bestaetigung {
+  display: flex; flex-direction: column; gap: var(--ks-a2);
+  padding: var(--ks-a3); border: 1px solid var(--ks-gold-tief); border-radius: var(--ks-r2); background: var(--ks-flaeche-2);
+}
+.ks-geheim-bestaetigung p { margin: 0; }
+
+.ks-geheim-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-geheim-zeile { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ks-a2) var(--ks-a3); }
+.ks-geheim-nebentext { color: var(--ks-text-2); }
+.ks-geheim-rest { font-size: var(--ks-s-klein); color: var(--ks-text-2); font-variant-numeric: tabular-nums; }
+.ks-geheim-aufkl { padding: var(--ks-a2) var(--ks-a3); border: 1px solid var(--ks-linie); border-radius: var(--ks-r2); background: var(--ks-flaeche-2); }
+.ks-geheim-aufkl-name { display: inline-flex; align-items: center; gap: var(--ks-a2); color: var(--ks-ua-hell); }
+.ks-geheim-aufkl-name strong { color: var(--ks-text); }
+.ks-geheim-aufkl > .ks-knopf { margin-left: auto; }
+.ks-geheim-verlauf li { font-size: var(--ks-s-klein); }
+
+/* kleiner Bestätigungsdialog nach der Zielwahl */
+.ks-geheim-zielkopf { display: flex; align-items: center; gap: var(--ks-a3); margin-bottom: var(--ks-a3); color: var(--ks-ua-hell); }
+.ks-geheim-zielkopf p { margin: 0; }
+.ks-geheim-zielname { font-family: var(--ks-titel-familie); font-size: var(--ks-s-titel); font-weight: 600; color: var(--ks-text); line-height: 1.1; }
+.ks-geheim-klein .ks-geheim-text { margin-bottom: var(--ks-a3); }
+.ks-geheim-klein .ks-meldung { margin-top: var(--ks-a3); }
+
+/* ---------- Hinweisband während der Zielwahl ---------- */
+.ks-geheim-band {
+  display: flex; align-items: center; flex-wrap: wrap; gap: var(--ks-a3) var(--ks-a4);
+  margin: 0 var(--ks-a3) var(--ks-a2); padding: var(--ks-a3) var(--ks-a4);
+  border: 1px solid var(--ks-gold-tief); border-left: 6px solid var(--ks-gold); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche); box-shadow: var(--ks-kante), var(--ks-schatten-2);
+  animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-geheim-band[hidden] { display: none; }
+.ks-geheim-bandtext { display: flex; align-items: center; gap: var(--ks-a3); flex: 1 1 18rem; min-width: 0; color: var(--ks-gold-hell); }
+.ks-geheim-bandtext p { margin: 0; }
+.ks-geheim-bandtitel { font-weight: 700; font-size: var(--ks-s-gross); color: var(--ks-text); line-height: 1.2; }
+.ks-geheim-bandziele { display: flex; flex-wrap: wrap; gap: var(--ks-a2); flex: 1 1 100%; max-height: 7.5rem; overflow-y: auto; }
+.ks-geheim-bandknopf { flex: none; }
+
+/* ---------- Kartenzeichen (SVG in uiKarteEbene('effekte')) ---------- */
+.ks-geheim-zeichen { pointer-events: none; }
+.ks-geheim-z-grund { fill: var(--ks-flaeche); stroke: var(--ks-linie-hell); stroke-width: 1.5; }
+.ks-geheim-z-aufkl { color: var(--ks-ua-hell); }
+.ks-geheim-z-wirk { color: var(--ks-gut); }
+.ks-geheim-z-zahl { fill: var(--ks-text); font-family: var(--ks-schrift-familie); font-weight: 700; }
+
+.ks-geheim-blitz { pointer-events: none; }
+.ks-geheim-blitz-gut { color: var(--ks-gut); }
+.ks-geheim-blitz-schlecht { color: var(--ks-text-2); }
+.ks-geheim-blitz-ring { fill: none; stroke: currentColor; stroke-width: 3; transform-box: fill-box; transform-origin: center; animation: ks-geheim-ring 1.5s var(--ks-kurve) forwards; }
+.ks-geheim-blitz-ring2 { animation-delay: 0.25s; opacity: 0; }
+.ks-geheim-blitz > g { animation: ks-geheim-aus 1.6s ease-out forwards; }
+@keyframes ks-geheim-ring { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(2.4); opacity: 0; } }
+@keyframes ks-geheim-aus { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
+html[data-animation="aus"] .ks-geheim-blitz, html[data-animation="aus"] .ks-geheim-band { animation: none; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ks-geheim-raster { grid-template-columns: 1fr; }
+  .ks-geheim-frei { margin-left: 0; }
+  .ks-geheim-zahl { font-size: 2rem; }
+  .ks-geheim-band { margin: 0 0 var(--ks-a2); border-radius: var(--ks-r3) var(--ks-r3) 0 0; }
+  .ks-geheim-bandknopf { flex: 1 1 100%; }
+  .ks-geheim-aufkl > .ks-knopf { margin-left: 0; flex: 1 1 100%; }
+}

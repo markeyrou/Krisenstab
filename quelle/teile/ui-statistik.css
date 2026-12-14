@@ -1,0 +1,74 @@
+/* ===== UI-STATISTIK (ks-stat-…): Dialog „Statistik“ und Debug-Fenster ===== */
+.ks-stat-unter { margin: 0 0 var(--ks-a3); }
+.ks-stat-abschnitt { margin-top: var(--ks-a5); display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-stat-abschnitt > h3 { margin: 0; }
+.ks-stat-klein { font-size: var(--ks-s-klein); font-weight: 400; }
+.ks-stat-h4 { margin: var(--ks-a3) 0 0; font-size: var(--ks-s-normal); font-weight: 700; }
+
+/* Kacheln */
+.ks-stat-kacheln { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: var(--ks-a3); }
+.ks-stat-kachel { display: flex; flex-direction: column; gap: var(--ks-a1); padding: var(--ks-a3) var(--ks-a4); }
+.ks-stat-kachel .ks-zahl-gross { line-height: 1.1; }
+.ks-stat-kachel-haupt { border-color: var(--ks-linie-hell); }
+.ks-stat-von { font-size: var(--ks-s-normal); font-weight: 400; color: var(--ks-text-2); }
+.ks-stat-wort { color: var(--ks-text-2); font-size: var(--ks-s-klein); line-height: 1.3; }
+
+/* Kurven */
+.ks-stat-kurven { display: flex; flex-direction: column; gap: var(--ks-a5); width: 100%; }
+.ks-stat-figur { margin: 0; }
+.ks-stat-figur figcaption { margin-bottom: var(--ks-a1); }
+.ks-stat-kurventitel { font-weight: 700; font-size: var(--ks-s-normal); }
+.ks-stat-legende { display: flex; flex-wrap: wrap; gap: var(--ks-a1) var(--ks-a4); margin-bottom: var(--ks-a1); color: var(--ks-text-2); font-size: var(--ks-s-klein); }
+.ks-stat-legende-eintrag { display: inline-flex; align-items: center; gap: var(--ks-a2); }
+.ks-stat-muster { flex: none; }
+.ks-stat-svg { display: block; max-width: 100%; height: auto; overflow: visible; }
+.ks-stat-gitter { stroke: var(--ks-linie); stroke-width: 1px; }
+.ks-stat-grundlinie { stroke: var(--ks-linie-hell); }
+.ks-stat-achse { fill: var(--ks-text-2); font-size: var(--ks-s-klein); font-variant-numeric: tabular-nums; }
+.ks-stat-achsentitel { fill: var(--ks-text-3); }
+.ks-stat-endwert { fill: var(--ks-text); font-size: var(--ks-s-normal); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ks-stat-linie { fill: none; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.ks-stat-punkt { stroke: var(--ks-flaeche); stroke-width: 2px; }
+.ks-stat-linie.ks-stat-r-ua { stroke: var(--ks-ua-hell); }
+.ks-stat-linie.ks-stat-r-ru { stroke: var(--ks-ru-hell); }
+.ks-stat-linie.ks-stat-r-hell { stroke: var(--ks-text); }
+.ks-stat-punkt.ks-stat-r-ua { fill: var(--ks-ua-hell); }
+.ks-stat-punkt.ks-stat-r-ru { fill: var(--ks-ru-hell); }
+.ks-stat-punkt.ks-stat-r-hell { fill: var(--ks-text); }
+.ks-stat-spalte rect { fill: transparent; }
+.ks-stat-spalte line { stroke: var(--ks-text-3); stroke-width: 1px; visibility: hidden; }
+.ks-stat-spalte:hover line { visibility: visible; }
+.ks-stat-leer { margin: 0; color: var(--ks-text-2); }
+
+/* Protokoll */
+.ks-stat-filter { flex-wrap: wrap; }
+.ks-stat-anzahl { color: var(--ks-text-3); font-variant-numeric: tabular-nums; }
+.ks-stat-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ks-stat-log > li { display: flex; flex-direction: column; gap: var(--ks-a1); padding: var(--ks-a3) 0; border-bottom: 1px solid var(--ks-linie); }
+.ks-stat-log > li:last-child { border-bottom: 0; }
+.ks-stat-log-kopf { display: flex; align-items: center; gap: var(--ks-a3); flex-wrap: wrap; }
+.ks-stat-log-text { line-height: 1.4; }
+
+/* Debug */
+.ks-stat-umbruch { flex-wrap: wrap; }
+.ks-stat-fortschritt { display: flex; align-items: center; gap: var(--ks-a3); flex-wrap: wrap; }
+.ks-stat-fortschritt .ks-balken { flex: 1 1 10rem; }
+.ks-stat-stufen { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-stat-stufe { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr 6.5rem; align-items: center; gap: var(--ks-a3); }
+.ks-stat-stufe .ks-balken { width: 100%; }
+.ks-stat-stufe-zahl { font-variant-numeric: tabular-nums; color: var(--ks-text-2); }
+.ks-stat-noten { flex-wrap: wrap; margin: var(--ks-a2) 0 0; }
+.ks-stat-fehler { margin: 0; padding-left: var(--ks-a5); display: flex; flex-direction: column; gap: var(--ks-a2); line-height: 1.4; }
+.ks-stat-json { width: 100%; min-height: 14rem; font-size: var(--ks-s-klein); white-space: pre; resize: vertical; }
+.ks-stat-fuss-hinweis { margin-right: auto; align-self: center; font-size: var(--ks-s-klein); }
+
+@media (max-width: 640px) {
+  .ks-stat-kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ks-a2); }
+  .ks-stat-kachel { padding: var(--ks-a2) var(--ks-a3); }
+  .ks-stat-stufe { grid-template-columns: 1fr auto; }
+  .ks-stat-stufe .ks-balken { grid-column: 1 / -1; grid-row: 2; }
+  .ks-stat-fuss-hinweis { display: none; }
+}
+.ks-stat-fortschritt-text { font-size: var(--ks-s-gross); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ks-stat-stufe-zahl { text-align: right; }
+.ks-segment > button[aria-pressed="true"] .ks-stat-anzahl { color: inherit; }

@@ -1,0 +1,83 @@
+/* ===== UI-EINHEITEN: Truppen-Marken auf der Karte und Ergänzungen der gemeinsamen HTML-Marke (Klassen ks-einh-…) ===== */
+
+/* ---------- Karte: beständige Elemente je Einheit ---------- */
+.ks-einh-platz { cursor: pointer; transition: transform 450ms cubic-bezier(0.45, 0, 0.2, 1); }
+/* feste Größe am Bildschirm: Zoom-Ausgleich der Karte mal eigener Faktor (Schriftgröße) */
+.ks-einh-skala { transform: scale(calc(var(--ks-karte-gegen, 1) * var(--ks-einh-f, 1))); }
+.ks-einh-lage { transition: transform var(--ks-tempo-lang) var(--ks-kurve); }
+.ks-einh-ruhig .ks-einh-platz, .ks-einh-ruhig .ks-einh-lage { transition: none; }
+.ks-einh-platz .ks-smarke { transform-box: fill-box; transform-origin: 50% 60%; transition: transform var(--ks-tempo) var(--ks-kurve), filter var(--ks-tempo-lang); }
+.ks-einh-platz .ks-smarke-koerper { stroke-linejoin: round; transition: stroke var(--ks-tempo), stroke-width var(--ks-tempo); }
+.ks-einh-platz:hover .ks-smarke:not(.ks-smarke-gewaehlt) .ks-smarke-koerper { stroke-width: 3px; }
+.ks-einh-platz .ks-smarke-gewaehlt { transform: translateY(-2.5px); }
+.ks-einh-platz .ks-smarke-gewaehlt .ks-smarke-schatten { transform: translateY(2.5px); }
+.ks-einh-inhalt { transition: opacity var(--ks-tempo-lang); }
+/* hintere Karte eines Zweierpaars: etwas dunkler, damit die zwei Zahlen getrennt lesbar bleiben */
+.ks-einh-hinten .ks-smarke-koerper { filter: brightness(0.78); }
+/* Karten unter einem Stapelkopf zeigen nur ihren Rand */
+.ks-einh-verdeckt .ks-einh-inhalt { opacity: 0; }
+.ks-einh-verdeckt .ks-einh-wachpunkt, .ks-einh-verdeckt .ks-einh-glanz, .ks-einh-verdeckt .ks-einh-fertigkreis, .ks-einh-verdeckt .ks-einh-fertighaken { display: none; }
+.ks-einh-fahne { color: var(--ks-grund); }
+.ks-einh-stern-leer { fill: var(--ks-text-3); fill-opacity: 0.45; }
+
+/* Punkte im Stapelkopf: einer je Einheit, hell = kann noch handeln */
+.ks-einh-punkt { fill: var(--ks-text-3); fill-opacity: 0.55; }
+.ks-einh-punkt-bereit { fill: var(--ks-text); fill-opacity: 1; }
+.ks-smarke-ua .ks-einh-punkt-bereit { fill: var(--ks-gut); }
+
+/* „wach“: heller Eckpunkt und ruhiger Glanz an der Oberkante */
+.ks-einh-wachpunkt { fill: var(--ks-gut); stroke: var(--ks-grund); stroke-width: 1.4px; }
+.ks-einh-glanz { fill: none; stroke: var(--ks-auswahl); stroke-width: 1.6px; stroke-linecap: round; opacity: 0.3; animation: ks-einh-glimmen 2.8s ease-in-out infinite; }
+@keyframes ks-einh-glimmen { 0%, 100% { opacity: 0.18; } 50% { opacity: 0.8; } }
+/* fertig: Haken oben links (die Marke selbst wird über ks-smarke-fertig gedämpft) */
+.ks-einh-fertigkreis { fill: var(--ks-grund); stroke: var(--ks-text-2); stroke-width: 1.2px; }
+.ks-einh-fertighaken { fill: none; stroke: var(--ks-text); stroke-width: 1.9px; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Anzahl-Plakette „×3“ */
+.ks-einh-plakette rect { fill: var(--ks-grund); stroke: var(--ks-gold); stroke-width: 1.6px; }
+.ks-einh-plakette-ru rect { stroke: var(--ks-ru-rand); }
+.ks-einh-plakette text { fill: var(--ks-text); font-family: var(--ks-schrift-familie); font-weight: 750; text-anchor: middle; dominant-baseline: central; }
+
+/* Einblenden neuer und Ausblenden aufgelöster Einheiten */
+.ks-einh-neu { animation: ks-einh-ein 420ms var(--ks-kurve) backwards; }
+.ks-einh-weg { animation: ks-einh-aus 400ms ease-in both; pointer-events: none; }
+@keyframes ks-einh-ein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ks-einh-aus { from { opacity: 1; } to { opacity: 0; } }
+.ks-einh-neu .ks-smarke { animation: ks-einh-setzen 420ms var(--ks-kurve) backwards; }
+@keyframes ks-einh-setzen { from { transform: translateY(-12px) scale(0.7); } to { transform: none; } }
+.ks-einh-weg .ks-smarke { animation: ks-einh-schrumpfen 400ms ease-in both; }
+@keyframes ks-einh-schrumpfen { from { transform: none; } to { transform: scale(0.6); } }
+
+.ks-einh-ruhig .ks-einh-neu, .ks-einh-ruhig .ks-einh-neu .ks-smarke, .ks-einh-ruhig .ks-einh-glanz { animation: none; }
+
+/* Pfeil von der gewählten Region zum Ziel unter dem Mauszeiger */
+.ks-einh-pfeile { pointer-events: none; }
+.ks-einh-pfeil-rand { fill: none; stroke: var(--ks-grund); stroke-opacity: 0.75; stroke-width: 9px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ks-einh-pfeil { stroke-width: 5px; }
+.ks-einh-spitze { fill: var(--ks-ziel-bewegen); stroke: var(--ks-ziel-bewegen); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ks-einh-spitze.ks-einh-pfeil-angriff { fill: var(--ks-ziel-angriff); stroke: var(--ks-ziel-angriff); }
+.ks-einh-pfeile path { animation: ks-einh-ein 160ms ease-out both; }
+
+/* ---------- HTML-Marke (Panels, Dialoge): Ergänzungen zu ks-marke ---------- */
+/* Rahmenform: Ukraine abgerundet (Grundstil), Russland kantig mit heller Ecke oben links */
+.ks-einh-marke.ks-einh-ru { border-radius: 0; }
+.ks-einh-marke.ks-einh-ru::before {
+  content: ""; position: absolute; top: -2px; left: -2px; width: 0; height: 0;
+  border-top: 0.8rem solid var(--ks-marke-rand); border-right: 0.8rem solid transparent;
+}
+/* kleine Flagge im Sternenstreifen links */
+.ks-einh-flagge { position: absolute; left: 0.22rem; bottom: 0; height: 0.95rem; display: grid; place-items: center; color: var(--ks-grund); }
+.ks-einh-flagge svg { width: 1.05rem; height: 1.05rem; }
+.ks-einh-marke .ks-marke-sterne { padding-left: 1.25rem; letter-spacing: 0.08em; text-indent: 0; }
+.ks-marke-klein .ks-einh-flagge { left: 0.15rem; height: 0.8rem; }
+.ks-marke-klein .ks-einh-flagge svg { width: 0.85rem; height: 0.85rem; }
+.ks-einh-marke.ks-marke-klein .ks-marke-sterne { padding-left: 1rem; letter-spacing: 0.04em; }
+/* fertig: gestrichelt, blass (ks-marke-fertig) und Haken */
+.ks-einh-marke.ks-marke-fertig { border-style: dashed; }
+.ks-einh-haken {
+  position: absolute; top: -0.55rem; left: -0.55rem; width: 1.3rem; height: 1.3rem;
+  display: grid; place-items: center;
+  border: 2px solid var(--ks-text-2); border-radius: var(--ks-rund); background: var(--ks-grund); color: var(--ks-text);
+}
+.ks-einh-haken svg { width: 0.8rem; height: 0.8rem; }
+.ks-einh-zeilentext { min-width: 0; }

@@ -1,0 +1,64 @@
+/* ===== UI-MENUE: Menü, Speichern/Laden, Einstellungen, Anleitung, Beenden (Präfix ks-menue-) ===== */
+.ks-dialog.ks-menue-dialog { width: min(44rem, 100%); }
+.ks-dialog.ks-menue-klein { width: min(34rem, 100%); }
+.ks-menue-stand { margin-bottom: var(--ks-a4); }
+
+/* Menü: 6 große Kacheln im Raster 2×3 */
+.ks-menue-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ks-a3); }
+.ks-wahl.ks-menue-kachel { display: flex; flex-direction: row; align-items: center; gap: var(--ks-a3); min-height: 5.2rem; text-align: left; }
+.ks-wahl.ks-menue-kachel-breit { grid-column: 1 / -1; min-height: var(--ks-knopf-hoehe); }
+.ks-menue-kachel-symbol { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--ks-r2); background: var(--ks-grund); color: var(--ks-gold); }
+.ks-menue-kachel[aria-disabled="true"] .ks-menue-kachel-symbol { color: var(--ks-text-3); }
+.ks-menue-kachel-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+
+/* Umschalter */
+.ks-segment.ks-menue-segment { flex-wrap: wrap; }
+.ks-segment.ks-menue-segment > button { min-height: var(--ks-knopf-hoehe); min-width: 5.5rem; font-size: var(--ks-s-normal); }
+.ks-segment.ks-menue-segment > button[aria-disabled="true"] { color: var(--ks-text-3); cursor: not-allowed; text-decoration: line-through; }
+.ks-menue-umschalter { margin-bottom: var(--ks-a4); }
+.ks-menue-einstellung { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-menue-einstellung .ks-segment { align-self: flex-start; }
+
+/* Speicherplätze */
+.ks-menue-abschnitt { margin: var(--ks-a5) 0 var(--ks-a3); }
+.ks-menue-umschalter + .ks-menue-abschnitt, .ks-menue-meldung + .ks-menue-abschnitt { margin-top: var(--ks-a4); }
+.ks-kachel.ks-menue-platz { display: flex; align-items: center; justify-content: space-between; gap: var(--ks-a3); flex-wrap: wrap; padding: var(--ks-a3) var(--ks-a4); }
+.ks-menue-platz-text { display: flex; flex-direction: column; gap: 0.1rem; min-width: 0; flex: 1 1 14rem; }
+.ks-menue-platz-titel { font-weight: 700; font-size: var(--ks-s-gross); line-height: 1.2; }
+.ks-menue-platz-info { color: var(--ks-text-2); line-height: 1.3; }
+.ks-menue-platz-leer .ks-menue-platz-info { color: var(--ks-text-3); }
+.ks-menue-meldung { display: flex; align-items: flex-start; gap: var(--ks-a2); margin: 0 0 var(--ks-a3); }
+.ks-menue-hinweis { margin-bottom: var(--ks-a3); }
+
+/* Text-Spielstand */
+.ks-menue-feldname { display: block; margin: var(--ks-a3) 0 var(--ks-a2); color: var(--ks-text-2); }
+.ks-eingabe.ks-menue-textfeld { display: block; min-height: 6.5rem; resize: vertical; font-size: var(--ks-s-klein); line-height: 1.35; word-break: break-all; }
+.ks-menue-importzeile { margin-top: var(--ks-a3); }
+.ks-menue-datei { position: relative; overflow: hidden; }
+.ks-menue-datei-feld { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: var(--ks-s-normal); }
+.ks-menue-datei:focus-within { outline: 3px solid var(--ks-fokus); outline-offset: 3px; }
+
+/* Anleitung */
+.ks-menue-chips { display: flex; flex-wrap: wrap; gap: var(--ks-a2); margin-bottom: var(--ks-a4); }
+.ks-chip.ks-menue-chip { min-height: 2.9rem; padding-inline: var(--ks-a4); font-size: var(--ks-s-klein); cursor: pointer; }
+.ks-chip.ks-menue-chip:hover { border-color: var(--ks-gold); }
+.ks-menue-seitentitel { margin-bottom: var(--ks-a3); }
+.ks-menue-seitenzahl { font-weight: 500; font-size: var(--ks-s-normal); }
+.ks-menue-absaetze { margin: 0 0 var(--ks-a4); padding-left: 1.3em; display: flex; flex-direction: column; gap: var(--ks-a3); line-height: 1.45; }
+.ks-menue-absaetze li::marker { color: var(--ks-gold); }
+.ks-menue-tasten { list-style: none; margin: 0 0 var(--ks-a4); padding: 0; display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-menue-tasten li { display: flex; align-items: center; gap: var(--ks-a4); padding: var(--ks-a2) 0; border-bottom: 1px solid var(--ks-linie); }
+.ks-menue-tastengruppe { flex: none; display: inline-flex; gap: var(--ks-a1); min-width: 7.5rem; }
+.ks-menue-taste {
+  display: inline-grid; place-items: center; min-width: 2.2rem; height: 2.2rem; padding: 0 var(--ks-a2);
+  border: 1px solid var(--ks-linie-hell); border-bottom-width: 3px; border-radius: var(--ks-r1);
+  background: var(--ks-flaeche-2); color: var(--ks-text); font-family: inherit; font-weight: 700; font-size: var(--ks-s-normal);
+}
+
+@media (max-width: 640px) {
+  .ks-menue-raster { grid-template-columns: minmax(0, 1fr); }
+  .ks-wahl.ks-menue-kachel { min-height: 4.2rem; }
+  .ks-menue-tastengruppe { min-width: 5.5rem; }
+  .ks-dialog-fuss .ks-knopf { flex: 1 1 auto; }
+}
+.ks-menue-dialog .ks-dialog-inhalt > p + p, .ks-menue-dialog .ks-dialog-inhalt > p + .ks-reihe { margin-top: var(--ks-a3); }

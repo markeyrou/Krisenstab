@@ -1,0 +1,86 @@
+/* ===== UI-PARTNER (Agent ui-partner) – Dialog „Partner“ ===== */
+.ks-partner-dialog .ks-dialog-inhalt { display: flex; flex-direction: column; gap: var(--ks-a3); }
+
+/* Kopf: Unterstützung als große Zahl + Balken */
+.ks-partner-kopf { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-partner-kopf-zeile { display: flex; align-items: center; gap: var(--ks-a3); flex-wrap: wrap; }
+.ks-partner-kopf-symbol { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; color: var(--ks-gold); }
+.ks-partner-kopf-satz { display: block; color: var(--ks-text-2); font-size: var(--ks-s-normal); }
+.ks-partner-kopf-zahl { display: block; font-size: var(--ks-s-zahl); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ks-partner-von { font-size: var(--ks-s-normal); font-weight: 500; color: var(--ks-text-2); }
+.ks-partner-aktion { min-height: 2.2rem; font-size: var(--ks-s-normal); }
+.ks-partner-hinweis { color: var(--ks-text-2); font-size: var(--ks-s-normal); line-height: 1.4; }
+.ks-partner-meldung {
+  padding: var(--ks-a2) var(--ks-a3);
+  border: 1px solid var(--ks-linie-hell); border-left: 6px solid var(--ks-gut); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche); font-weight: 600;
+}
+.ks-partner-meldung-schlecht { border-left-color: var(--ks-schlecht); }
+
+/* Abschnitte und Gruppen */
+.ks-partner-abschnitt { margin-top: var(--ks-a3); font-family: var(--ks-titel-familie); font-size: var(--ks-s-titel); font-weight: 600; line-height: 1.2; }
+.ks-partner-gruppe {
+  display: flex; align-items: center; gap: var(--ks-a2);
+  margin: var(--ks-a3) 0 0; padding-bottom: var(--ks-a1);
+  border-bottom: 1px solid var(--ks-linie);
+  color: var(--ks-text-2); font-size: var(--ks-s-gross); font-weight: 650;
+}
+.ks-partner-gruppe svg { color: var(--ks-ua-hell); }
+.ks-partner-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--ks-a3); }
+
+/* Karten */
+.ks-partner-karte { justify-content: flex-start; gap: var(--ks-a2); min-height: 9rem; }
+.ks-partner-karte-kopf { display: flex; align-items: center; gap: var(--ks-a2); flex-wrap: wrap; width: 100%; }
+.ks-partner-karte-kopf .ks-wahl-titel { flex: 1 1 auto; }
+.ks-partner-karte-kopf svg { flex: none; color: var(--ks-gold); }
+.ks-partner-satz { font-size: var(--ks-s-normal); line-height: 1.35; }
+.ks-partner-geber { color: var(--ks-ua-hell); font-size: var(--ks-s-klein); font-weight: 600; }
+.ks-partner-daten { color: var(--ks-text-2); font-size: var(--ks-s-klein); line-height: 1.35; }
+.ks-partner-preis { margin-top: auto; font-weight: 700; color: var(--ks-gold); font-size: var(--ks-s-normal); }
+.ks-partner-grund { margin-top: auto; color: var(--ks-text-2); font-size: var(--ks-s-klein); line-height: 1.35; }
+.ks-partner-unterwegs { margin-top: auto; color: var(--ks-gut); font-weight: 700; }
+.ks-partner-system.ks-partner-z-unterwegs {
+  border-style: solid; border-color: #2f7a52; background: var(--ks-gut-flaeche);
+}
+.ks-partner-system.ks-partner-z-unterwegs .ks-wahl-titel { color: var(--ks-text); }
+.ks-partner-system.ks-partner-z-zuFrueh { min-height: 0; background: var(--ks-flaeche); }
+.ks-partner-system.ks-partner-z-anfragbar:not([aria-disabled="true"]) { border-color: var(--ks-gold-tief); }
+.ks-partner-system .ks-chip { flex: none; }
+
+/* Zeitleiste */
+.ks-partner-zeit { padding: var(--ks-a3) var(--ks-a4); border: 1px solid var(--ks-linie); border-radius: var(--ks-r3); background: var(--ks-flaeche); }
+.ks-partner-zeit-titel { margin-bottom: var(--ks-a2); font-weight: 650; }
+.ks-partner-zeit-liste { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--ks-a3); margin: 0; padding: 0; list-style: none; }
+.ks-partner-zeit-liste::before { content: ""; position: absolute; left: 0.45rem; right: 0.45rem; top: 0.45rem; height: 2px; background: var(--ks-linie-hell); }
+.ks-partner-zeit-punkt { position: relative; display: flex; flex-direction: column; gap: 0.15rem; padding-top: 1.4rem; min-width: 0; }
+.ks-partner-zeit-marke {
+  position: absolute; top: 0; left: 0; width: 0.9rem; height: 0.9rem;
+  border: 2px solid var(--ks-ua-hell); border-radius: var(--ks-rund); background: var(--ks-flaeche);
+}
+.ks-partner-zeit-jetzt .ks-partner-zeit-marke { border-color: var(--ks-gold); background: var(--ks-gold); }
+.ks-partner-zeit-monat { font-weight: 700; font-size: var(--ks-s-normal); }
+.ks-partner-zeit-text { color: var(--ks-text-2); font-size: var(--ks-s-klein); line-height: 1.3; overflow-wrap: anywhere; }
+.ks-partner-zeit-abstand { color: var(--ks-ua-hell); font-size: var(--ks-s-klein); font-weight: 600; }
+.ks-partner-zeit-spaet .ks-partner-zeit-marke { border-style: dashed; border-color: var(--ks-text-3); }
+.ks-partner-zeit-spaet .ks-partner-zeit-abstand { color: var(--ks-text-2); }
+
+/* Geliefert */
+.ks-partner-geliefert { display: flex; align-items: center; flex-wrap: wrap; gap: var(--ks-a2); margin-top: var(--ks-a3); padding-top: var(--ks-a3); border-top: 1px solid var(--ks-linie); }
+.ks-partner-geliefert-wort { font-weight: 700; }
+.ks-partner-leise { color: var(--ks-text-2); }
+.ks-partner-taste { padding: 0.05rem 0.4rem; border: 1px solid currentColor; border-radius: var(--ks-r1); font-size: var(--ks-s-klein); font-weight: 600; }
+
+/* Handy */
+@media (max-width: 640px) {
+  .ks-partner-taste { display: none; }
+  .ks-partner-raster { grid-template-columns: 1fr; }
+  .ks-partner-karte { min-height: 0; }
+  .ks-partner-zeit-liste { grid-auto-flow: row; grid-auto-columns: auto; gap: var(--ks-a2); }
+  .ks-partner-zeit-liste::before { left: 0.4rem; right: auto; top: 0.45rem; bottom: 0.45rem; width: 2px; height: auto; }
+  .ks-partner-zeit-punkt { padding-top: 0; padding-left: 1.6rem; }
+}
+@media (max-width: 640px) {
+  .ks-partner-zeit-jetzt { display: none; }
+  .ks-partner-zeit-punkt { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: var(--ks-a2); }
+  .ks-partner-zeit-marke { top: 0.3rem; }
+}

@@ -1,0 +1,143 @@
+/* ===== UI-PANEL (Agent ui-panel): Auswahl-Zeile in #ks-panel. Nur Variablen und Bausteine aus stil-basis.css. ===== */
+#ks-panel { min-width: 0; }
+
+/* Zeile: oben Name und Lage in einer Reihe, darunter links die Einheiten, rechts höchstens 2 Knöpfe */
+.ks-pnl {
+  display: grid; grid-template-columns: minmax(0, auto) minmax(min-content, 1fr); grid-template-areas: "info info" "marken knoepfe";
+  align-items: center; gap: var(--ks-a2) var(--ks-a4);
+  padding: var(--ks-a2) var(--ks-a4);
+  border-top: 1px solid var(--ks-linie-hell);
+  background: var(--ks-flaeche);
+  box-shadow: var(--ks-kante);
+}
+.ks-pnl-info { grid-area: info; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-a1) var(--ks-a2); }
+.ks-pnl-marken { grid-area: marken; min-width: 0; }
+.ks-pnl-knoepfe { grid-area: knoepfe; min-width: 0; }
+
+/* ---------- Name und Lage ---------- */
+.ks-pnl-titel {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--ks-a2); margin: 0 var(--ks-a2) 0 0;
+  font-family: var(--ks-titel-familie); font-size: var(--ks-s-gross); font-weight: 600; line-height: 1.2; color: var(--ks-text);
+}
+.ks-pnl-titel svg { align-self: center; }
+.ks-pnl-name { min-width: 0; overflow-wrap: anywhere; }
+.ks-pnl-ort { font-family: var(--ks-schrift-familie); font-size: var(--ks-s-klein); font-weight: 500; color: var(--ks-text-2); }
+.ks-pnl-hauptstadt { display: inline-flex; align-items: center; gap: var(--ks-a1); }
+.ks-pnl-trenner { display: none; }
+.ks-pnl-chips { display: contents; }
+/* Das Wichtigste (Bedrohung bzw. „besetzt“) steht gleich hinter dem Namen */
+.ks-pnl-titel { order: -2; }
+.ks-pnl-chip-kopf { order: -1; }
+.ks-pnl-satz { flex: 1 1 16rem; min-width: 0; margin: 0; font-size: var(--ks-s-klein); line-height: 1.3; color: var(--ks-text-2); }
+
+/* ---------- Einheiten ---------- */
+.ks-pnl-marken { display: flex; align-items: stretch; gap: var(--ks-a2); overflow-x: auto; overscroll-behavior-x: contain; padding: var(--ks-a1); scrollbar-width: thin; }
+.ks-pnl-marke {
+  flex: 0 1 auto; display: flex; align-items: stretch; container-type: inline-size;
+  width: 12.6rem; min-width: 150px; min-height: 84px; margin: 0; padding: var(--ks-a1) var(--ks-a2);
+  border: 2px solid var(--ks-linie-hell); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2); color: var(--ks-text);
+  font-family: inherit; font-size: var(--ks-s-klein); text-align: left;
+  cursor: pointer; touch-action: manipulation;
+  transition: background-color var(--ks-tempo), border-color var(--ks-tempo), box-shadow var(--ks-tempo);
+}
+button.ks-pnl-marke:hover { background: var(--ks-flaeche-3); }
+.ks-pnl-marke-innen { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--ks-a2); }
+.ks-pnl-marke-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.ks-pnl-marke-name {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden;
+  font-weight: 650; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto;
+}
+.ks-pnl-marke-zustand { color: var(--ks-text-2); line-height: 1.2; white-space: nowrap; }
+/* schmale Marke (wenig Platz, Handy): Spielstein oben, Name und Zustand darunter */
+@container (max-width: 8.8rem) {
+  .ks-pnl-marke-innen { flex-direction: column; justify-content: flex-start; gap: 0.2rem; padding-top: 0.15rem; text-align: center; }
+  .ks-pnl-marke-text { align-items: center; max-width: 100%; }
+  .ks-pnl-marke-name { -webkit-line-clamp: 2; }
+}
+/* gewählt: dicker heller Rahmen */
+.ks-pnl-marke-an { border-color: var(--ks-auswahl); background: var(--ks-flaeche-3); box-shadow: 0 0 0 2px var(--ks-auswahl); }
+.ks-pnl-marke-an .ks-pnl-marke-zustand { color: var(--ks-text); font-weight: 650; }
+/* fertig: gestrichelt und blass, bleibt aber sichtbar */
+.ks-pnl-marke-fertig, button.ks-pnl-marke-fertig:hover { border-style: dashed; border-color: var(--ks-linie-hell); background: transparent; color: var(--ks-text-3); cursor: not-allowed; }
+.ks-pnl-marke-fertig .ks-pnl-marke-zustand { color: var(--ks-text-3); }
+/* Gegner: dunkel, nicht antippbar */
+.ks-pnl-marke-gegner { border-style: dashed; border-color: var(--ks-ru-marke); background: var(--ks-grund); cursor: default; }
+.ks-pnl-leer { align-self: center; margin: 0; padding: var(--ks-a2) 0; font-size: var(--ks-s-klein); line-height: 1.3; color: var(--ks-text-2); }
+
+/* ---------- Knöpfe, links daneben der Sperrgrund ---------- */
+.ks-pnl-knoepfe { display: flex; align-items: center; justify-content: flex-end; gap: var(--ks-a3); }
+.ks-pnl-knopfreihe { flex: none; display: flex; gap: var(--ks-a2); }
+.ks-pnl-knopf { flex: 1 1 0; min-width: 8.4rem; padding-inline: var(--ks-a4); }
+.ks-pnl-knopf-von { flex: 0 1 auto; min-width: 0; line-height: 1.2; white-space: nowrap; }
+.ks-pnl-knopf-wort { display: inline-flex; align-items: center; gap: var(--ks-a2); }
+.ks-pnl-grund { flex: 0 1 24rem; min-width: 11rem; margin: 0; font-size: var(--ks-s-klein); line-height: 1.3; color: var(--ks-text); text-align: right; }
+.ks-pnl-taste {
+  display: inline-block; padding: 0 0.35rem; border: 1px solid currentColor; border-radius: var(--ks-r1);
+  font-family: inherit; font-size: var(--ks-s-klein); font-weight: 600; line-height: 1.35;
+}
+
+/* ---------- Modus Bewegen / Angreifen: ein Satz und „Abbrechen“ ---------- */
+.ks-pnl-modus { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "info knoepfe"; border-top-width: 3px; }
+.ks-pnl-modus-bewegen { border-top-color: var(--ks-ziel-bewegen); }
+.ks-pnl-modus-angreifen { border-top-color: var(--ks-ziel-angriff); }
+.ks-pnl-modus-bewegen .ks-pnl-titel svg { color: var(--ks-ziel-bewegen); }
+.ks-pnl-modus-angreifen .ks-pnl-titel svg { color: var(--ks-ziel-angriff); }
+.ks-pnl-modus .ks-pnl-info { display: block; }
+.ks-pnl-modus .ks-pnl-titel { align-items: flex-start; flex-wrap: nowrap; margin-right: 0; }
+.ks-pnl-modus .ks-pnl-titel svg { align-self: flex-start; margin-top: 0.1em; }
+.ks-pnl-modus .ks-pnl-satz { margin-top: var(--ks-a1); font-size: var(--ks-s-normal); color: var(--ks-text); }
+.ks-pnl-modus .ks-pnl-knopf { flex: none; }
+
+/* ---------- Schmaler: Knöpfe in eine eigene Reihe ---------- */
+@media (max-width: 900px) {
+  .ks-pnl-eigen, .ks-pnl-gegner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "marken" "knoepfe"; }
+  .ks-pnl-grund { flex: 1 1 auto; text-align: left; }
+  .ks-pnl-knopf-von { flex: 1 1 0; white-space: normal; }
+  .ks-pnl-gegner .ks-pnl-knopfreihe { flex: 1 1 auto; }
+}
+
+/* ---------- Handy (Hochformat): Name und Lage, Marken in einer wischbaren Reihe, Knöpfe je halbe Breite ---------- */
+@media (max-width: 640px) {
+  .ks-pnl { gap: var(--ks-a1); padding: var(--ks-a2) var(--ks-a3) 0; border-top: 0; background: transparent; box-shadow: none; }
+  .ks-pnl-modus { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "knoepfe"; border-top: 3px solid var(--ks-ziel-bewegen); }
+  .ks-pnl-modus-angreifen { border-top-color: var(--ks-ziel-angriff); }
+  .ks-pnl-neben { display: none; }
+  /* Lage als eine ruhige Textzeile statt vieler Chips; nur das Wichtigste bleibt ein Chip neben dem Namen */
+  .ks-pnl-info { gap: var(--ks-a1) var(--ks-a2); }
+  .ks-pnl-chips .ks-chip:not(.ks-pnl-chip-kopf) {
+    min-height: 0; padding: 0; border: 0; border-radius: 0; background: none;
+    color: var(--ks-text-2); font-weight: 500; line-height: 1.35; white-space: normal;
+  }
+  .ks-pnl-chips .ks-chip:not(.ks-pnl-chip-kopf) svg { display: none; }
+  .ks-pnl-trenner { display: inline; margin-left: var(--ks-a2); color: var(--ks-text-3); }
+  .ks-pnl-ort-wort { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .ks-pnl-chip-kopf { min-height: 1.7rem; padding: 0.1rem 0.55rem; }
+  .ks-pnl-marken { padding: var(--ks-a1) 2px; }
+  .ks-pnl-marke { flex: 0 0 auto; width: 7.4rem; min-width: 92px; padding: var(--ks-a1); }
+  /* Knöpfe bleiben stehen, falls die Zeile bei großer Schrift im Sheet scrollt */
+  .ks-pnl-knoepfe { flex-direction: column; align-items: stretch; gap: var(--ks-a1); position: sticky; bottom: 0; z-index: 1; padding: var(--ks-a1) 0 var(--ks-a2); background: var(--ks-flaeche); }
+  .ks-pnl-knopfreihe { flex: 1 1 auto; }
+  .ks-pnl-knopf { min-width: 0; padding-inline: var(--ks-a2); }
+  .ks-pnl-modus .ks-pnl-knopf { flex: 1 1 0; }
+  .ks-pnl-grund { flex: none; min-width: 0; }
+  .ks-pnl-taste { display: none; }
+  /* ui-handy klappt das Sheet zu (#ks-unten.ks-handy-zu): dann bleibt nur die Namenszeile */
+  #ks-unten.ks-handy-zu .ks-pnl-info > :not(.ks-pnl-titel),
+  #ks-unten.ks-handy-zu .ks-pnl-marken, #ks-unten.ks-handy-zu .ks-pnl-knoepfe { display: none; }
+}
+@media (pointer: coarse) { .ks-pnl-taste { display: none; } }
+
+/* ---------- Querformat-Handy: der untere Block ist eine schmale Spalte ---------- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ks-pnl, .ks-pnl-modus, .ks-pnl-eigen, .ks-pnl-gegner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "info" "marken" "knoepfe"; padding: var(--ks-a2) var(--ks-a3); }
+  .ks-pnl-modus { grid-template-areas: "info" "knoepfe"; }
+  .ks-pnl-neben, .ks-pnl-lang { display: none; }
+  .ks-pnl-marken { flex-wrap: wrap; overflow-x: visible; }
+  .ks-pnl-marke { flex: 1 1 150px; }
+  .ks-pnl-knoepfe { flex-direction: column; align-items: stretch; gap: var(--ks-a1); position: sticky; bottom: 0; z-index: 1; padding: var(--ks-a1) 0; background: var(--ks-flaeche); }
+  .ks-pnl-knopfreihe { flex: 1 1 auto; }
+  .ks-pnl-knopf { min-width: 0; padding-inline: var(--ks-a2); }
+  .ks-pnl-knopf-von { flex: 1 1 0; white-space: normal; }
+  .ks-pnl-grund { flex: none; min-width: 0; text-align: left; }
+}

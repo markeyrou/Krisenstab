@@ -1,0 +1,66 @@
+/* ===== UI-TUTORIAL: Sprechblase der geführten ersten Runde ===== */
+/* Bei Bericht bzw. Stab-Auswahl liegt die Blase über dem Dialog */
+#ks-tutorial.uitutorial-ueber-dialog { z-index: 110; }
+
+.uitutorial-blase {
+  position: fixed; left: 0; top: 0;
+  width: min(400px, calc(100vw - 20px));
+  padding: var(--ks-a4) var(--ks-a4) var(--ks-a3);
+  border: 2px solid var(--ks-gold); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-3);
+  color: var(--ks-text);
+  box-shadow: var(--ks-kante), var(--ks-schatten-3);
+  animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve);
+}
+/* noch nicht platziert: unsichtbar, damit sie nicht springt */
+.uitutorial-blase.uitutorial-wartet { visibility: hidden; }
+
+.uitutorial-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: var(--ks-a3); margin-bottom: var(--ks-a2); }
+.uitutorial-titel { font-family: var(--ks-titel-familie); font-size: var(--ks-s-gross); font-weight: 600; line-height: 1.2; }
+.uitutorial-nr { flex: none; font-size: var(--ks-s-klein); font-weight: 650; color: var(--ks-gold); white-space: nowrap; }
+.uitutorial-text { font-size: var(--ks-s-normal); line-height: 1.45; }
+.uitutorial-hinweis { margin-top: var(--ks-a2); font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.uitutorial-knoepfe { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-a3); margin-top: var(--ks-a3); }
+.uitutorial-weiter { border-color: var(--ks-gold); }
+
+/* Pfeil zum Anker: Raute mit Rand, x-Lage aus --uitutorial-pfeil-x */
+.uitutorial-blase.uitutorial-pfeil-unten::after,
+.uitutorial-blase.uitutorial-pfeil-oben::after {
+  content: ''; position: absolute; left: var(--uitutorial-pfeil-x, 50%);
+  width: 18px; height: 18px; margin-left: -9px;
+  background: var(--ks-flaeche-3);
+  border: 2px solid var(--ks-gold);
+  transform: rotate(45deg);
+}
+.uitutorial-blase.uitutorial-pfeil-unten::after { bottom: -11px; border-top: none; border-left: none; }
+.uitutorial-blase.uitutorial-pfeil-oben::after { top: -11px; border-bottom: none; border-right: none; }
+
+/* Leuchtender Rahmen um den Knopf, den man drücken soll (lässt Klicks durch) */
+#ks-tutorial .uitutorial-ring {
+  position: fixed; pointer-events: none;
+  border: 3px solid var(--ks-gold); border-radius: var(--ks-r3);
+  animation: uitutorial-puls 1.6s ease-in-out infinite;
+}
+@keyframes uitutorial-puls { 50% { border-color: transparent; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .uitutorial-blase { animation: none; }
+  #ks-tutorial .uitutorial-ring { animation: none; }
+}
+html[data-animation="aus"] .uitutorial-blase { animation: none; }
+html[data-animation="aus"] #ks-tutorial .uitutorial-ring { animation: none; }
+
+/* Schmale Fassung während der Zielwahl */
+.uitutorial-blase.uitutorial-knapp { width: auto; max-width: min(400px, calc(100vw - 20px)); padding: var(--ks-a2) var(--ks-a4); }
+.uitutorial-knapp .uitutorial-kopf { margin-bottom: 0; }
+.uitutorial-knapp .uitutorial-titel { font-family: var(--ks-schrift-familie); font-size: var(--ks-s-normal); font-weight: 650; }
+/* Sehr wenig Platz (Handy quer): nur Titel und Knöpfe */
+.uitutorial-blase.uitutorial-eng .uitutorial-text,
+.uitutorial-blase.uitutorial-eng .uitutorial-hinweis { display: none; }
+
+/* Kein Platz neben oder über dem Lagebericht: flache Zeile am oberen Rand (nur Zähler und Knöpfe), der Titel des Berichts bleibt frei */
+.uitutorial-blase.uitutorial-flach { display: flex; align-items: center; gap: var(--ks-a3); padding: var(--ks-a2) var(--ks-a3); }
+.uitutorial-flach .uitutorial-kopf { margin: 0; flex: 1 1 auto; }
+.uitutorial-flach .uitutorial-titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.uitutorial-flach .uitutorial-knoepfe { margin: 0; flex: none; flex-wrap: nowrap; gap: var(--ks-a2); }
+.uitutorial-flach .uitutorial-knoepfe .ks-knopf { padding-inline: var(--ks-a3); }

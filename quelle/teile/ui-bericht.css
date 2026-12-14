@@ -1,0 +1,102 @@
+/* ===== UI-BERICHT: Gegnerzug-Effekte, Textband, Lagebericht ===== */
+
+/* --- Effekte auf der Karte (SVG, Linienstärken setzt das Skript passend zum Zoom) --- */
+.ks-bericht-ebene { pointer-events: none; }
+.ks-bericht-pfeil { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ks-bericht-spitze { stroke: none; }
+.ks-bericht-pfeil.ks-bericht-angriff { stroke: var(--ks-ziel-angriff); }
+.ks-bericht-spitze.ks-bericht-angriff { fill: var(--ks-ziel-angriff); }
+.ks-bericht-pfeil.ks-bericht-zug-ru { stroke: var(--ks-ru-hell); stroke-opacity: 0.9; }
+.ks-bericht-spitze.ks-bericht-zug-ru { fill: var(--ks-ru-hell); }
+.ks-bericht-pfeil.ks-bericht-zug-ua { stroke: var(--ks-ziel-bewegen); }
+.ks-bericht-spitze.ks-bericht-zug-ua { fill: var(--ks-ziel-bewegen); }
+.ks-bericht-rakete { fill: none; stroke: var(--ks-front-schein); stroke-linecap: round; stroke-opacity: 0.95; }
+.ks-bericht-leuchten { stroke: none; fill-opacity: 0.38; }
+.ks-bericht-leuchten.ks-bericht-gut { fill: var(--ks-gut); }
+.ks-bericht-leuchten.ks-bericht-schlecht { fill: var(--ks-schlecht); }
+.ks-bericht-leuchten.ks-bericht-neutral { fill: var(--ks-front); fill-opacity: 0.24; }
+.ks-bericht-einschlag { fill-opacity: 0.35; transform-box: fill-box; transform-origin: center; }
+.ks-bericht-einschlag.ks-bericht-gut { fill: var(--ks-gut); stroke: var(--ks-gut); }
+.ks-bericht-einschlag.ks-bericht-schlecht { fill: var(--ks-schlecht); stroke: var(--ks-schlecht); }
+.ks-bericht-einschlag.ks-bericht-neutral { fill: var(--ks-front); stroke: var(--ks-front); }
+.ks-bericht-wort { font-weight: 800; transform-box: fill-box; transform-origin: center; }
+.ks-bericht-wort-gut { fill: var(--ks-gut); }
+.ks-bericht-wort-schlecht { fill: var(--ks-schlecht); }
+.ks-bericht-wort-neutral { fill: var(--ks-front); }
+
+/* --- Textband unten während des Gegnerzugs (deckt die Befehlszeile ab) --- */
+.ks-bericht-band {
+  position: absolute; z-index: 60; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: var(--ks-a4);
+  padding: var(--ks-a3) var(--ks-a4);
+  background: var(--ks-flaeche); border-top: 1px solid var(--ks-linie);
+  box-shadow: var(--ks-kante), var(--ks-schatten-2);
+  animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve);
+  /* mindestens so hoch wie der untere Block (ui-leiste misst ihn), damit darunter nichts hervorschaut */
+  min-height: var(--ks-unten-hoehe, 0px); box-sizing: border-box;
+}
+.ks-bericht-band[hidden] { display: none; }
+.ks-bericht-band-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--ks-a1); }
+.ks-bericht-band-kopf { display: flex; align-items: center; gap: var(--ks-a2); font-size: var(--ks-s-klein); font-weight: 700; color: var(--ks-ru-hell); }
+.ks-bericht-band-satz { font-size: var(--ks-s-normal); line-height: 1.35; color: var(--ks-text); }
+.ks-bericht-band-balken { max-width: 22rem; }
+.ks-bericht-band-knopf { flex: none; min-height: 60px; }
+.ks-bericht-taste { font-size: var(--ks-s-klein); font-weight: 600; padding: 0.05rem 0.4rem; border: 1px solid currentColor; border-radius: var(--ks-r1); margin-left: var(--ks-a2); }
+
+/* --- Lagebericht --- */
+.ks-bericht-dialog .ks-dialog-inhalt { display: flex; flex-direction: column; gap: var(--ks-a4); }
+.ks-bericht-abschnitt { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-bericht-ende { margin: 0; display: flex; align-items: center; gap: var(--ks-a3); }
+.ks-bericht-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ks-a1); }
+.ks-bericht-zeile {
+  display: flex; align-items: flex-start; gap: var(--ks-a3);
+  padding: var(--ks-a2) var(--ks-a3);
+  border: 1px solid var(--ks-linie); border-left: 4px solid var(--ks-ua-hell); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2);
+  font-size: var(--ks-s-normal); line-height: 1.4;
+}
+.ks-bericht-zeile-symbol { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.4em; color: var(--ks-ua-hell); }
+.ks-bericht-zeile.ks-bericht-ton-gut { border-left-color: var(--ks-gut); background: var(--ks-gut-flaeche); }
+.ks-bericht-zeile.ks-bericht-ton-gut .ks-bericht-zeile-symbol { color: var(--ks-gut); }
+.ks-bericht-zeile.ks-bericht-ton-schlecht { border-left-color: var(--ks-schlecht); background: var(--ks-schlecht-flaeche); }
+.ks-bericht-zeile.ks-bericht-ton-schlecht .ks-bericht-zeile-symbol { color: var(--ks-schlecht); }
+.ks-bericht-liste-alle .ks-bericht-zeile { padding: var(--ks-a2) var(--ks-a3); background: transparent; }
+.ks-bericht-band-satz.ks-bericht-ton-gut { color: var(--ks-gut); }
+.ks-bericht-band-satz.ks-bericht-ton-schlecht { color: var(--ks-schlecht); }
+
+.ks-bericht-kz-raster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ks-a3); }
+.ks-bericht-kz {
+  display: flex; flex-direction: column; gap: var(--ks-a1);
+  padding: var(--ks-a3); border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-2); box-shadow: var(--ks-kante);
+}
+.ks-bericht-kz-minus { border-color: var(--ks-schlecht); }
+.ks-bericht-kz-plus { border-color: var(--ks-gut); }
+.ks-bericht-kz-kopf { display: flex; align-items: center; gap: var(--ks-a2); font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.ks-bericht-kz-kopf svg { color: var(--ks-gold); }
+.ks-bericht-kz-werte { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 var(--ks-a2); font-variant-numeric: tabular-nums; }
+.ks-bericht-kz-alt { font-size: var(--ks-s-gross); color: var(--ks-text-2); }
+.ks-bericht-kz-pfeil { font-size: var(--ks-s-normal); color: var(--ks-text-2); }
+.ks-bericht-kz-neu { font-size: var(--ks-s-zahl); font-weight: 800; color: var(--ks-text); }
+.ks-bericht-kz-von { font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.ks-bericht-kz-delta { font-size: var(--ks-s-gross); font-weight: 750; font-variant-numeric: tabular-nums; }
+.ks-bericht-satz { margin: 0; font-size: var(--ks-s-normal); line-height: 1.45; }
+.ks-bericht-rumoral { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: var(--ks-a3); }
+.ks-bericht-rumoral .ks-balken { flex: 1 1 8rem; max-width: 14rem; }
+
+.ks-bericht-chronik {
+  padding: var(--ks-a3) var(--ks-a4);
+  border: 1px dashed var(--ks-linie-hell); border-radius: var(--ks-r3);
+  color: var(--ks-text-2);
+}
+.ks-bericht-chronik-kopf { display: block; font-size: var(--ks-s-klein); font-weight: 700; color: var(--ks-text-2); margin-bottom: var(--ks-a1); }
+.ks-bericht-chronik p { margin: 0; font-size: var(--ks-s-normal); line-height: 1.45; }
+.ks-bericht-alle { align-self: flex-start; }
+
+@media (max-width: 640px) {
+  .ks-bericht-kz-raster { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ks-bericht-taste { display: none; }
+  .ks-bericht-band { flex-direction: column; align-items: stretch; gap: var(--ks-a3); padding: var(--ks-a3); border-radius: var(--ks-r4) var(--ks-r4) 0 0; }
+  .ks-bericht-band-knopf { width: 100%; }
+  .ks-bericht-band-balken { max-width: none; }
+}

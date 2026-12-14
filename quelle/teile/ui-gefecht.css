@@ -1,0 +1,140 @@
+/* ===== UI-GEFECHT: Vorschau und Ergebnis eines Angriffs ===== */
+
+/* Dialog unten angedockt, die Karte bleibt darüber sichtbar */
+.ks-dialog-schicht:has(> .ks-gefecht-dialog) {
+  place-items: end center;
+  padding-bottom: var(--ks-a3);
+  background: linear-gradient(0deg, color-mix(in srgb, var(--ks-grund) 78%, transparent), color-mix(in srgb, var(--ks-grund) 10%, transparent) 75%);
+}
+.ks-gefecht-dialog.ks-dialog-breit { width: min(60rem, 100%); }
+.ks-gefecht-dialog { max-height: min(80vh, 100%); }
+.ks-gefecht-dialog[data-art="gefecht"]:has(.ks-gefecht-zange) { max-height: min(88vh, 100%); }
+.ks-gefecht-dialog .ks-dialog-inhalt { padding-block: var(--ks-a3); }
+.ks-gefecht-taste {
+  margin-left: var(--ks-a2); padding: 0 0.35rem; border: 1px solid currentColor; border-radius: var(--ks-r1);
+  font-size: var(--ks-s-klein); font-weight: 600; line-height: 1.3;
+}
+
+/* ---------- Vorschau ---------- */
+.ks-gefecht-vorschau {
+  display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr; gap: var(--ks-a4) var(--ks-a5); align-items: start;
+  grid-template-areas: "lage truppen" "gegenseite truppen";
+}
+.ks-gefecht-lage { grid-area: lage; }
+.ks-gefecht-truppen { grid-area: truppen; }
+.ks-gefecht-gegenseite { grid-area: gegenseite; }
+.ks-gefecht-spalte { display: flex; flex-direction: column; gap: var(--ks-a3); min-width: 0; }
+.ks-gefecht-einsch { font-size: var(--ks-s-zahl); font-weight: 750; line-height: 1.15; }
+.ks-gefecht-erwartet { line-height: 1.4; }
+.ks-gefecht-faelle { margin: 0; padding: 0; list-style: none; color: var(--ks-text-2); display: flex; flex-direction: column; gap: var(--ks-a1); }
+.ks-gefecht-faelle span { font-weight: 650; }
+.ks-gefecht-hinweis {
+  display: flex; gap: var(--ks-a2); align-items: flex-start;
+  padding: var(--ks-a2) var(--ks-a3); border: 1px solid var(--ks-gold-tief); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2); color: var(--ks-gold-hell); line-height: 1.35;
+}
+.ks-gefecht-hinweis svg { flex: none; margin-top: 0.1rem; }
+.ks-gefecht-kopf { font-size: var(--ks-s-normal); font-weight: 700; }
+.ks-gefecht-kopf-info { font-weight: 500; color: var(--ks-text-2); }
+.ks-gefecht-einheiten { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: var(--ks-a2); }
+.ks-gefecht-einheit { padding-block: var(--ks-a1); }
+.ks-gefecht-einheit > span:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.ks-gefecht-einheit .ks-marke-gewaehlt { transform: none; }
+.ks-gefecht-einheit[aria-disabled="true"] { cursor: default; border-style: dashed; border-color: var(--ks-linie); background: transparent; }
+.ks-gefecht-gegner { flex-wrap: wrap; gap: var(--ks-a2); }
+/* Zangenangriff: Verstärkung aus Nachbarregionen */
+.ks-gefecht-zange {
+  display: flex; flex-direction: column; gap: var(--ks-a2);
+  padding: var(--ks-a2) var(--ks-a3) var(--ks-a3); border: 1px dashed var(--ks-linie-hell); border-radius: var(--ks-r3);
+}
+.ks-gefecht-zange-kopf { display: flex; flex-wrap: wrap; gap: var(--ks-a2) var(--ks-a3); align-items: center; justify-content: space-between; }
+.ks-gefecht-zange-satz { color: var(--ks-text-2); line-height: 1.35; }
+.ks-gefecht-alle { min-height: var(--ks-knopf-hoehe); }
+.ks-gefecht-zangenknopf, .ks-gefecht-zangeninfo { display: none; }
+.ks-gefecht-zangeninfo { gap: var(--ks-a2); align-items: flex-start; color: var(--ks-gut); line-height: 1.35; }
+.ks-gefecht-zangeninfo svg { flex: none; margin-top: 0.1rem; }
+.ks-gefecht-kompakt .ks-gefecht-einheiten { grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); }
+.ks-gefecht-kompakt .ks-gefecht-einheit { gap: var(--ks-a2); padding-right: var(--ks-a2); }
+.ks-gefecht-gruende { margin: 0; padding-left: 1.2em; color: var(--ks-text-2); display: flex; flex-direction: column; gap: var(--ks-a1); }
+
+/* Skala mit vier Zonen, Zeiger und Zufallsspanne */
+.ks-gefecht-skala { display: flex; flex-direction: column; gap: 0.3rem; margin-top: var(--ks-a2); }
+.ks-gefecht-zonen { position: relative; height: 1.7rem; }
+.ks-gefecht-zonenband { display: flex; height: 100%; border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-r2); overflow: hidden; }
+.ks-gefecht-zone { display: block; height: 100%; border-right: 2px solid var(--ks-grund); }
+.ks-gefecht-zone:last-child { border-right: 0; }
+.ks-gefecht-zone-abgewehrt { background: var(--ks-schlecht-flaeche); }
+.ks-gefecht-zone-patt { background: var(--ks-flaeche-3); }
+.ks-gefecht-zone-sieg { background: var(--ks-gut-flaeche); }
+.ks-gefecht-zone-durchbruch { background: color-mix(in srgb, var(--ks-gut) 32%, var(--ks-gut-flaeche)); }
+.ks-gefecht-znamen { display: flex; }
+.ks-gefecht-zname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; font-size: var(--ks-s-klein); font-weight: 650; }
+.ks-gefecht-zname-abgewehrt { color: var(--ks-schlecht); }
+.ks-gefecht-zname-patt { color: var(--ks-text-2); }
+.ks-gefecht-zname-sieg, .ks-gefecht-zname-durchbruch { color: var(--ks-gut); }
+.ks-gefecht-spanne {
+  position: absolute; top: 0.5rem; bottom: 0.5rem; border-radius: var(--ks-rund);
+  background: color-mix(in srgb, var(--ks-auswahl) 34%, transparent);
+  transition: left var(--ks-tempo-lang) var(--ks-kurve), width var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-gefecht-zeiger {
+  position: absolute; top: -0.4rem; bottom: -0.4rem; width: 0.3rem; margin-left: -0.15rem;
+  border-radius: var(--ks-rund); background: var(--ks-auswahl);
+  box-shadow: 0 0 0 2px var(--ks-grund), var(--ks-schatten-2);
+  transition: left var(--ks-tempo-lang) var(--ks-kurve);
+}
+
+/* ---------- Ergebnis ---------- */
+.ks-gefecht-ergebnis { display: flex; flex-direction: column; gap: var(--ks-a4); align-items: stretch; text-align: center; }
+.ks-gefecht-messen { display: grid; grid-template-columns: auto 1fr auto; gap: var(--ks-a3); align-items: center; font-size: var(--ks-s-klein); font-weight: 650; }
+.ks-gefecht-duell { position: relative; height: 1.1rem; border-radius: var(--ks-rund); overflow: hidden; background: var(--ks-flaeche-2); box-shadow: inset 0 0 0 1px var(--ks-linie); }
+.ks-gefecht-duell-ua, .ks-gefecht-duell-ru { position: absolute; top: 0; bottom: 0; }
+.ks-gefecht-duell-ua { left: 0; width: var(--uigefecht-anteil); background: var(--ks-ua-marke); border-right: 3px solid var(--ks-grund); animation: uigefecht-messen 900ms var(--ks-kurve) both; }
+.ks-gefecht-duell-ru { right: 0; left: var(--uigefecht-anteil); background: var(--ks-ru-marke); animation: uigefecht-messen-ru 900ms var(--ks-kurve) both; }
+@keyframes uigefecht-messen {
+  0% { width: 0; }
+  45% { width: 50%; }
+  70% { width: calc(var(--uigefecht-anteil) + (var(--uigefecht-anteil) - 50%) * 0.25); }
+  100% { width: var(--uigefecht-anteil); }
+}
+@keyframes uigefecht-messen-ru {
+  0% { left: 100%; }
+  45% { left: 50%; }
+  70% { left: calc(var(--uigefecht-anteil) + (var(--uigefecht-anteil) - 50%) * 0.25); }
+  100% { left: var(--uigefecht-anteil); }
+}
+.ks-gefecht-urteil { display: flex; justify-content: center; align-items: center; gap: var(--ks-a3); animation: uigefecht-auftauchen 380ms var(--ks-kurve) 820ms both; }
+.ks-gefecht-stufe { font-family: var(--ks-titel-familie); font-size: 2rem; font-weight: 700; line-height: 1.05; }
+.ks-gefecht-gut .ks-gefecht-urteil { color: var(--ks-gut); }
+.ks-gefecht-schlecht .ks-gefecht-urteil { color: var(--ks-schlecht); }
+.ks-gefecht-neutral .ks-gefecht-urteil { color: var(--ks-text); }
+.ks-gefecht-satz { font-size: var(--ks-s-gross); font-weight: 600; line-height: 1.35; animation: uigefecht-auftauchen 380ms var(--ks-kurve) 950ms both; }
+.ks-gefecht-verluste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ks-a3); animation: uigefecht-auftauchen 380ms var(--ks-kurve) 1050ms both; }
+.ks-gefecht-verlust { display: flex; flex-direction: column; align-items: center; gap: var(--ks-a1); padding: var(--ks-a3); }
+.ks-gefecht-verlust-wort { color: var(--ks-text-2); }
+.ks-gefecht-zusatz { color: var(--ks-text-2); animation: uigefecht-auftauchen 380ms var(--ks-kurve) 1050ms both; }
+@keyframes uigefecht-auftauchen { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.ks-gefecht-ruhig *, .ks-gefecht-ruhig { animation: none; }
+
+/* Kartenpfeil und Aufleuchten des Ziels */
+.ks-gefecht-kpfeil { stroke-dasharray: 100; animation: uigefecht-pfeil 500ms var(--ks-kurve) both; }
+@keyframes uigefecht-pfeil { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+.ks-gefecht-kring { fill: none; stroke: var(--ks-ziel-angriff); stroke-width: 3px; vector-effect: non-scaling-stroke; pointer-events: none; transform-box: fill-box; transform-origin: center; animation: uigefecht-ring 900ms ease-out 350ms both; }
+@keyframes uigefecht-ring { 0% { opacity: 0; transform: scale(0.4); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(2.2); } }
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ks-dialog-schicht:has(> .ks-gefecht-dialog) { padding-bottom: 0; }
+  .ks-gefecht-dialog[data-art="gefecht"], .ks-gefecht-dialog[data-art="gefecht"]:has(.ks-gefecht-zange) { max-height: 66vh; }
+  .ks-gefecht-dialog { max-height: 88vh; }
+  .ks-gefecht-vorschau { grid-template-columns: 1fr; grid-template-rows: none; grid-template-areas: "lage" "truppen" "gegenseite"; gap: var(--ks-a4); }
+  .ks-gefecht-einheiten { grid-template-columns: 1fr; }
+  .ks-gefecht-taste { display: none; }
+  .ks-gefecht-zangenknopf, .ks-gefecht-zangeninfo { display: flex; }
+  .ks-gefecht-stufe { font-size: 1.9rem; }
+  .ks-gefecht-dialog .ks-dialog-kopf > h2 { font-size: var(--ks-s-zahl); }
+  .ks-gefecht-dialog .ks-dialog-fuss > .ks-knopf { flex: 1 1 0; padding-inline: var(--ks-a3); }
+}
+
+/* Die Vorschau wird beim An-/Abwählen neu gezeichnet: kein erneutes Einblenden (kein Flackern) */
+.ks-dialog-schicht:has(> .ks-gefecht-dialog[data-art="gefecht"]), .ks-gefecht-dialog[data-art="gefecht"] { animation: none; }

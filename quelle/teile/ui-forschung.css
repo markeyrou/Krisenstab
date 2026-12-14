@@ -1,0 +1,109 @@
+/* ===== UI-FORSCHUNG (Agent ui-forschung): Dialog „Forschung“ mit drei Zweigen und Technikbaum ===== */
+.ks-forsch-dlg { width: min(78rem, 100%); }
+.ks-forsch-dlg-leer { width: min(34rem, 100%); }
+.ks-forsch-leer { display: flex; flex-direction: column; gap: var(--ks-a3); padding: var(--ks-a3) 0; }
+.ks-forsch-taste { font-size: var(--ks-s-klein); font-weight: 600; padding: 0 0.4em; border: 1px solid currentColor; border-radius: var(--ks-r1); opacity: 0.8; }
+
+/* Kopf: Punkte je Runde + laufende Forschung */
+.ks-forsch-oben { display: grid; grid-template-columns: auto 1fr; gap: var(--ks-a4) var(--ks-a5); align-items: center; padding-bottom: var(--ks-a3); }
+.ks-forsch-punkte { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--ks-a2) var(--ks-a3); }
+.ks-forsch-punkte-wort { font-size: var(--ks-s-gross); font-weight: 600; color: var(--ks-text-2); }
+.ks-forsch-aktiv { display: flex; flex-direction: column; gap: var(--ks-a2); padding: var(--ks-a3) var(--ks-a4); border: 1px solid var(--ks-gold-tief); border-radius: var(--ks-r3); background: var(--ks-flaeche-2); }
+.ks-forsch-aktiv-titel { font-size: var(--ks-s-gross); line-height: 1.25; }
+.ks-forsch-nichts { border-style: dashed; border-color: var(--ks-linie-hell); }
+.ks-forsch-nichts .ks-klein { color: var(--ks-text-2); }
+.ks-forsch-drohnen { color: var(--ks-text-2); padding-bottom: var(--ks-a3); }
+.ks-forsch-meldung { margin-bottom: var(--ks-a3); }
+
+/* Reiter nur am Handy */
+.ks-forsch-reiter { display: none; }
+
+/* Spalten */
+.ks-forsch-spalten { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ks-a4); align-items: start; border-top: 1px solid var(--ks-linie); padding-top: var(--ks-a4); }
+.ks-forsch-spalte { display: flex; flex-direction: column; gap: var(--ks-a2); min-width: 0; }
+.ks-forsch-spaltenkopf { display: flex; align-items: center; justify-content: space-between; gap: var(--ks-a2); }
+.ks-forsch-zweigtext { font-size: var(--ks-s-klein); color: var(--ks-text-2); margin-bottom: var(--ks-a2); }
+
+/* Baum mit Verbindungslinien */
+.ks-forsch-baum, .ks-forsch-kinder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-forsch-kinder { --ks-forsch-einzug: 1.1rem; margin-top: var(--ks-a3); margin-left: 0.9rem; padding-left: var(--ks-forsch-einzug); }
+.ks-forsch-ast { position: relative; --ks-forsch-linie: var(--ks-linie-hell); }
+.ks-forsch-ast-fertig, .ks-forsch-ast-aktiv, .ks-forsch-ast-frei { --ks-forsch-linie: var(--ks-gut); }
+/* Ellbogen von der senkrechten Linie zur Karte */
+.ks-forsch-ast::before {
+  content: ""; position: absolute; left: calc(-1 * var(--ks-forsch-einzug)); top: calc(-1 * var(--ks-a3)); width: var(--ks-forsch-einzug); height: calc(var(--ks-a3) + 1.6rem);
+  border-left: 2px solid var(--ks-forsch-linie); border-bottom: 2px solid var(--ks-forsch-linie); border-bottom-left-radius: var(--ks-r2);
+}
+/* durchlaufende Linie zu den nächsten Geschwistern */
+.ks-forsch-ast:not(:last-child)::after {
+  content: ""; position: absolute; left: calc(-1 * var(--ks-forsch-einzug)); top: 0; bottom: calc(-1 * var(--ks-a3));
+  border-left: 2px solid var(--ks-linie-hell);
+}
+.ks-forsch-ast-gesperrt::before { border-left-style: dashed; border-bottom-style: dashed; }
+
+/* Technik-Karte */
+.ks-forsch-karte {
+  display: flex; flex-direction: column; gap: var(--ks-a2);
+  padding: var(--ks-a3); border: 1px solid var(--ks-linie); border-radius: var(--ks-r3);
+  background: var(--ks-flaeche-2); box-shadow: var(--ks-kante);
+}
+.ks-forsch-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--ks-a2); }
+.ks-forsch-name { margin: 0; font-size: var(--ks-s-gross); font-weight: 650; line-height: 1.2; }
+.ks-forsch-kosten { flex: none; }
+.ks-forsch-text { font-size: var(--ks-s-klein); color: var(--ks-text-2); line-height: 1.35; }
+.ks-forsch-wirkungen { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ks-a1) var(--ks-a2); }
+.ks-forsch-wirkung { font-size: var(--ks-s-klein); font-weight: 600; color: var(--ks-gut); padding: 0.05rem 0.55rem; border: 1px solid #2f7a52; border-radius: var(--ks-rund); background: var(--ks-gut-flaeche); }
+.ks-forsch-wirkung-minus { color: var(--ks-schlecht); border-color: #8f3d37; background: var(--ks-schlecht-flaeche); }
+.ks-forsch-neu { color: var(--ks-ua-hell); border-color: var(--ks-ua-marke); background: var(--ks-ua-tief); }
+.ks-forsch-zustand { display: flex; align-items: center; gap: var(--ks-a2); font-weight: 650; }
+.ks-forsch-lauf { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-forsch-start { margin-top: var(--ks-a1); }
+
+.ks-forsch-k-fertig { border-color: #2f7a52; background: linear-gradient(180deg, rgba(111, 214, 154, 0.07), transparent), var(--ks-flaeche-2); }
+.ks-forsch-k-fertig .ks-forsch-name { color: var(--ks-text); }
+.ks-forsch-k-aktiv { border: 2px solid var(--ks-gold); }
+.ks-forsch-k-frei { border-color: var(--ks-linie-hell); }
+.ks-forsch-k-gesperrt { border-style: dashed; background: var(--ks-flaeche); }
+.ks-forsch-k-gesperrt .ks-forsch-name { color: var(--ks-text-2); }
+.ks-forsch-grund { color: var(--ks-text-2); font-weight: 600; font-size: var(--ks-s-klein); align-items: flex-start; }
+.ks-forsch-grund svg { margin-top: 0.1rem; color: var(--ks-text-3); }
+
+/* Hinweis über der Befehlszeile */
+.ks-forsch-hinweis {
+  position: absolute; right: var(--ks-a4); z-index: 15;
+  display: inline-flex; align-items: center; gap: var(--ks-a2);
+  min-height: 48px; padding: 0.3rem 0.9rem;
+  border: 1px solid var(--ks-linie-hell); border-radius: var(--ks-rund);
+  background: var(--ks-flaeche-2); color: var(--ks-text); box-shadow: var(--ks-schatten-2);
+  font-size: var(--ks-s-klein); cursor: pointer;
+  animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve);
+}
+.ks-forsch-hinweis:hover { background: var(--ks-flaeche-3); }
+.ks-forsch-hinweis-punkt { width: 0.65rem; height: 0.65rem; border-radius: var(--ks-rund); background: var(--ks-gold); box-shadow: 0 0 0 3px rgba(243, 195, 58, 0.22); }
+html[data-animation="aus"] .ks-forsch-hinweis { animation: none; }
+
+/* Mittlere Breite: zwei Spalten */
+@media (max-width: 1000px) and (min-width: 641px) {
+  .ks-forsch-spalten { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+/* Handy: Zweige als Reiter, eine Spalte */
+@media (max-width: 640px) {
+  .ks-forsch-oben { grid-template-columns: 1fr; gap: var(--ks-a3); }
+  .ks-forsch-reiter { display: flex; width: 100%; margin-bottom: var(--ks-a3); }
+  .ks-forsch-reiter > button { flex: 1 1 0; min-height: 48px; padding: 0 0.4rem; }
+  .ks-forsch-spalten { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+  .ks-forsch-spalte:not(.ks-forsch-spalte-gewaehlt) { display: none; }
+  .ks-forsch-spaltenkopf .ks-kachel-titel { font-size: var(--ks-s-normal); }
+  .ks-forsch-taste { display: none; }
+  .ks-forsch-hinweis { right: var(--ks-a3); }
+}
+/* Niedrige Fenster (Handy quer): Kopf zusammenziehen, damit die Techniken sichtbar bleiben */
+@media (max-height: 520px) {
+  .ks-forsch-oben { grid-template-columns: auto 1fr; gap: var(--ks-a2) var(--ks-a4); padding-bottom: var(--ks-a2); }
+  .ks-forsch-punkte .ks-zahl-gross { font-size: var(--ks-s-zahl); }
+  .ks-forsch-punkte-wort { font-size: var(--ks-s-normal); }
+  .ks-forsch-aktiv { padding: var(--ks-a2) var(--ks-a3); gap: var(--ks-a1); }
+  .ks-forsch-aktiv-titel { font-size: var(--ks-s-normal); }
+  .ks-forsch-drohnen, .ks-forsch-zweigtext { display: none; }
+  .ks-forsch-spalten { padding-top: var(--ks-a2); }
+}

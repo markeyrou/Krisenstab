@@ -1,0 +1,181 @@
+/* ===== UI-HANDY (Agent ui-handy): Hochformat (≤ 640 px breit) und Querformat-Handy (≤ 500 px hoch). Wird als letztes CSS geladen. ===== */
+
+/* ---------- Überall: keine waagerechte Seitenverschiebung ---------- */
+html, body { max-width: 100%; overflow-x: hidden; }
+.ks-app { max-width: 100vw; overflow-x: clip; }
+.ks-handy-griff[hidden] { display: none; }
+.ks-handy-griff { display: none; }
+
+/* ======================================================================
+   HOCHFORMAT
+   ====================================================================== */
+@media (max-width: 640px) {
+  /* Rahmen: Kopf, Karte, Bottom-Sheet */
+  .ks-spiel { height: 100vh; height: 100dvh; }
+  #ks-leiste { padding-top: max(var(--ks-a1), env(safe-area-inset-top)); padding-left: max(var(--ks-a1), env(safe-area-inset-left)); padding-right: max(var(--ks-a1), env(safe-area-inset-right)); }
+  #ks-meldung { top: calc(var(--ks-handy-leiste, 7rem) + var(--ks-a2)); width: calc(100% - 1rem); max-width: none; }
+
+  #ks-unten {
+    position: relative; z-index: 30;
+    margin-top: calc(-1 * var(--ks-r4));
+    border: 1px solid var(--ks-linie-hell); border-bottom: 0;
+    border-radius: var(--ks-r4) var(--ks-r4) 0 0;
+    background: var(--ks-flaeche);
+    box-shadow: var(--ks-kante), var(--ks-schatten-2);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);
+    max-height: 62%;
+    min-width: 0;
+  }
+  #ks-unten > * { min-width: 0; }
+  #ks-panel { overflow-y: auto; overscroll-behavior: contain; min-height: 0; flex: 0 1 auto; }
+  #ks-befehle { flex: none; }
+
+  /* Griff: Lasche am oberen Rand des Sheets (48 px Tippfläche, halb über der Karte) */
+  .ks-handy-griff {
+    display: flex; align-items: center; justify-content: center;
+    position: absolute; z-index: 2; top: -1.5rem; left: 50%; transform: translateX(-50%);
+    width: 7rem; height: 48px; min-height: 48px; padding: 0; margin: 0;
+    border: 0; background: transparent; cursor: pointer; touch-action: none;
+  }
+  .ks-handy-griff::before { content: ""; width: 3.4rem; height: 0.35rem; margin-top: 1.5rem; border-radius: var(--ks-rund); background: var(--ks-linie-hell); box-shadow: 0 0 0 3px var(--ks-flaeche); }
+  .ks-handy-griff:focus-visible { outline-offset: -4px; }
+  #ks-unten { padding-top: var(--ks-a2); }
+  #ks-unten.ks-handy-mit-auswahl { padding-top: 1.6rem; }
+
+  /* Tastenhinweise aus (am Handy gibt es keine Tastatur) */
+  .ks-taste, .ks-bauen-taste, .ks-bericht-taste, .ks-forsch-taste, .ks-gefecht-taste, .ks-leiste-taste, .ks-menue-taste, .ks-partner-taste, .ks-pnl-taste, .ks-start-taste { display: none; }
+
+  /* Dialoge: Sheet von unten, höchstens 88 %, Inhalt scrollt, Fuß bleibt stehen */
+  .ks-dialog-schicht, .ks-schicht { padding: 0; place-items: end stretch; }
+  .ks-dialog, .ks-dialog-breit {
+    width: 100%; max-width: 100%; max-height: 88vh; max-height: 88dvh;
+    border-radius: var(--ks-r4) var(--ks-r4) 0 0; border-bottom: 0;
+  }
+  .ks-dialog-kopf { padding: var(--ks-a2) var(--ks-a2) var(--ks-a2) var(--ks-a4); }
+  .ks-dialog-kopf > h2 { font-size: var(--ks-s-zahl); min-width: 0; overflow-wrap: anywhere; }
+  .ks-dialog-inhalt { padding: var(--ks-a3) var(--ks-a4); overflow-x: hidden; }
+  .ks-dialog-fuss {
+    flex: none; flex-wrap: wrap; gap: var(--ks-a2);
+    padding: var(--ks-a3) var(--ks-a4) max(var(--ks-a3), env(safe-area-inset-bottom));
+  }
+  .ks-dialog-fuss > .ks-knopf { flex: 1 1 8rem; min-width: 0; padding-left: var(--ks-a2); padding-right: var(--ks-a2); }
+  .ks-dialog-fuss > .ks-knopf-haupt { flex-grow: 1.4; }
+  .ks-dialog .ks-raster { grid-template-columns: 1fr; gap: var(--ks-a3); }
+  .ks-dialog img, .ks-dialog svg { max-width: 100%; }
+
+  /* Feld „Russland“ (ui-kampagne): eine flache Zeile unter den Kennzahlen (neben dem Datum ist bei langen Monatsnamen kein Platz) */
+  #ks-leiste .ks-leiste-zusatz { order: 1; flex: 1 1 100%; }
+  #ks-leiste .ks-kmp-leiste { flex: 1 1 100%; min-width: 0; }
+  #ks-leiste .ks-kmp-feld { grid-template-columns: auto auto minmax(3rem, 1fr); grid-template-areas: "zahl wort balken"; align-items: center; column-gap: var(--ks-a3); min-height: 48px; width: 100%; padding: 0 var(--ks-a3); text-align: left; }
+  #ks-leiste .ks-kmp-feld .ks-kennzahl-zahl { align-self: center; font-size: var(--ks-s-gross); }
+  #ks-leiste .ks-kmp-feld .ks-kennzahl-wort { align-self: center; }
+  #ks-leiste .ks-kmp-feld .ks-kennzahl-symbol { display: none; }
+  #ks-leiste .ks-kmp-feld > .ks-balken { grid-row: 1; width: auto; min-width: 0; margin: 0; align-self: center; }
+
+  /* Lange Wörter und Chips dürfen umbrechen, statt über den Rand zu laufen (wichtig bei Schrift „Riesig“) */
+  .ks-dialog-inhalt, #ks-start, #ks-ende { overflow-wrap: anywhere; hyphens: auto; }
+  .ks-dialog-inhalt .ks-chip, #ks-start .ks-chip, #ks-ende .ks-chip { white-space: normal; max-width: 100%; overflow-wrap: break-word; hyphens: manual; }
+  .ks-dialog-inhalt .ks-kachel, .ks-dialog-inhalt .ks-wahl, #ks-start .ks-wahl { min-width: 0; max-width: 100%; }
+  .ks-geheim-raster, .ks-start-szenarien, .ks-bauen-stab, .ks-bauen-raster, .ks-bauen-optionen, .ks-gefecht-einheiten, .ks-forsch-spalten { grid-template-columns: minmax(0, 1fr); }
+  /* Umschalter: Tippflächen 48 px, bei Platzmangel umbrechen */
+  .ks-segment { flex-wrap: wrap; max-width: 100%; }
+  .ks-segment > button, .ks-dialog .ks-segment > button { min-height: 48px; flex: 1 1 auto; }
+
+  /* Gefechtsbalken: Zonennamen umbrechen statt „…“ */
+  .ks-gefecht-zname { white-space: normal; text-overflow: clip; overflow-wrap: anywhere; hyphens: auto; line-height: 1.15; }
+
+  /* Auswahl-Zeile: Einheitennamen zweizeilig statt „…“ */
+  .ks-pnl-marke { width: 7.4rem; }
+  .ks-pnl-marke-name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; white-space: normal; text-overflow: clip; overflow: hidden; overflow-wrap: anywhere; hyphens: auto; }
+
+  /* Start- und Endbildschirm: Inhalt einspaltig, nichts breiter als der Bildschirm */
+  #ks-start, #ks-ende { overflow-x: hidden; padding-bottom: env(safe-area-inset-bottom); }
+  #ks-start .ks-raster, #ks-ende .ks-raster { grid-template-columns: 1fr; }
+  .ks-titel-riesig { overflow-wrap: anywhere; }
+}
+
+/* ======================================================================
+   QUERFORMAT-HANDY: wenig Höhe – Kopf einzeilig, unterer Block als Spalte rechts neben der Karte
+   ====================================================================== */
+@media (max-height: 500px) and (orientation: landscape) {
+  .ks-spiel {
+    display: grid; height: 100vh; height: 100dvh;
+    grid-template-columns: minmax(0, 1fr) min(22rem, 46vw);
+    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "leiste leiste" "karte unten";
+  }
+  #ks-leiste { grid-area: leiste; padding-left: max(var(--ks-a2), env(safe-area-inset-left)); padding-right: max(var(--ks-a2), env(safe-area-inset-right)); }
+  #ks-karte { grid-area: karte; }
+  #ks-unten {
+    grid-area: unten; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+    border-left: 1px solid var(--ks-linie-hell); background: var(--ks-flaeche);
+    padding-right: env(safe-area-inset-right); padding-bottom: env(safe-area-inset-bottom);
+  }
+  #ks-unten { display: flex; flex-direction: column; overflow-x: hidden; overflow-y: auto; }
+  #ks-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #ks-befehle { flex: none; margin-top: auto; flex-wrap: wrap; gap: var(--ks-a2); padding: var(--ks-a2); }
+  #ks-befehle .ks-leiste-berater { flex: 1 1 100%; min-height: 48px; padding: var(--ks-a1) var(--ks-a2); }
+  #ks-befehle .ks-leiste-berater-symbol { display: none; }
+  #ks-befehle.ks-leiste-mit-auswahl .ks-leiste-berater { display: none; }
+  #ks-befehle .ks-leiste-knoepfe { flex: 1 1 100%; flex-wrap: wrap; gap: var(--ks-a2); }
+  #ks-befehle .ks-leiste-knopf { flex: 1 1 0; min-width: 0; padding-inline: var(--ks-a2); }
+  #ks-befehle .ks-leiste-knopf svg { display: none; }
+  #ks-befehle .ks-leiste-runde { flex: 1 1 100%; order: 2; min-width: 0; min-height: var(--ks-knopf-hoehe); }
+
+  /* Kopf einzeilig und flach: Kennzahlen ohne Symbol, Balken und „von 100“ */
+  #ks-leiste { flex-wrap: wrap; min-height: 0; padding-top: var(--ks-a1); padding-bottom: var(--ks-a1); gap: var(--ks-a1); }
+  #ks-leiste .ks-kennzahl { min-width: 48px; }
+  #ks-leiste .ks-kmp-feld .ks-kennzahl-symbol, #ks-leiste .ks-kmp-feld > .ks-balken { display: none; }
+  #ks-leiste .ks-kmp-feld { grid-template-columns: 1fr; grid-template-areas: "zahl" "wort"; min-height: 48px; padding: var(--ks-a1) var(--ks-a2); }
+  #ks-leiste .ks-leiste-kz .ks-kennzahl-zahl, #ks-leiste .ks-kmp-feld .ks-kennzahl-zahl { font-size: var(--ks-s-zahl); }
+  #ks-leiste .ks-kennzahl-symbol, #ks-leiste .ks-leiste-von, #ks-leiste .ks-leiste-kz .ks-balken, #ks-leiste .ks-kennzahl-delta { display: none; }
+  html[data-schrift="riesig"] #ks-befehle .ks-leiste-berater-text { -webkit-line-clamp: 1; }
+  #ks-leiste .ks-leiste-kz { grid-template-columns: 1fr; grid-template-areas: "zahl" "wort"; min-width: 0; padding: var(--ks-a1) var(--ks-a2); }
+  .ks-leiste-zahlen { flex: 0 1 auto; min-width: 0; gap: var(--ks-a1); }
+  /* Bei Schrift „Riesig“ zeigt „Menü“ nur das Symbol (Wort bleibt für Vorleser) */
+  html[data-schrift="riesig"] .ks-leiste-menue > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  html[data-schrift="riesig"] .ks-leiste-menue { padding-inline: var(--ks-a3); }
+  html[data-schrift="riesig"] .ks-leiste-monat { font-size: var(--ks-s-normal); }
+  html[data-schrift="riesig"] #ks-leiste .ks-kennzahl { padding-inline: var(--ks-a1); }
+  .ks-leiste-datum { padding: 0 var(--ks-a2); }
+  .ks-leiste-menue { padding-inline: 0.9rem; }
+
+  /* Auswahl-Spalte: Chips und Marken kompakt */
+  .ks-pnl-chips .ks-chip { min-height: 1.7rem; padding: 0.1rem 0.55rem; }
+  .ks-pnl-marke { flex: 1 1 8rem; min-width: 0; width: auto; min-height: 72px; }
+  .ks-pnl-marke-name { -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+  .ks-segment { flex-wrap: wrap; max-width: 100%; }
+  .ks-segment > button, .ks-dialog .ks-segment > button { min-height: 48px; }
+  .ks-dialog-fuss > .ks-knopf-gross { min-height: var(--ks-knopf-hoehe); }
+  .ks-dialog-inhalt { overflow-wrap: anywhere; hyphens: auto; }
+  .ks-dialog-inhalt .ks-chip { white-space: normal; max-width: 100%; overflow-wrap: break-word; hyphens: manual; }
+  #ks-meldung { top: calc(var(--ks-handy-leiste, 4rem) + var(--ks-a2)); left: calc((100% - min(22rem, 46vw)) / 2); width: min(28rem, calc(100% - min(22rem, 46vw) - 1rem)); }
+  .ks-taste, .ks-bauen-taste, .ks-bericht-taste, .ks-forsch-taste, .ks-gefecht-taste, .ks-leiste-taste, .ks-menue-taste, .ks-partner-taste, .ks-pnl-taste, .ks-start-taste { display: none; }
+
+  .ks-dialog-schicht, .ks-schicht { padding: 0; place-items: stretch center; }
+  .ks-dialog, .ks-dialog-breit {
+    width: min(46rem, 100%); max-height: 100vh; max-height: 100dvh; height: 100%;
+    border-radius: 0; border-top: 0; border-bottom: 0;
+  }
+  .ks-dialog-kopf { padding: var(--ks-a1) var(--ks-a2) var(--ks-a1) var(--ks-a4); }
+  .ks-dialog-kopf > h2 { font-size: var(--ks-s-zahl); }
+  .ks-dialog-inhalt { padding: var(--ks-a3) max(var(--ks-a4), env(safe-area-inset-right)) var(--ks-a3) max(var(--ks-a4), env(safe-area-inset-left)); overflow-x: hidden; }
+  .ks-dialog-fuss { flex: none; padding: var(--ks-a2) var(--ks-a4) max(var(--ks-a2), env(safe-area-inset-bottom)); gap: var(--ks-a2); }
+  .ks-dialog-fuss > .ks-knopf { flex: 1 1 8rem; min-width: 0; }
+  #ks-start, #ks-ende { overflow-x: hidden; }
+
+  /* Gefecht: rechts angedockt, die Karte links bleibt sichtbar */
+  .ks-dialog-schicht:has(> .ks-gefecht-dialog) { place-items: stretch end; padding: 0; background: linear-gradient(90deg, transparent 30%, color-mix(in srgb, var(--ks-grund) 70%, transparent)); }
+  .ks-gefecht-dialog, .ks-gefecht-dialog.ks-dialog-breit { width: min(31rem, 62vw); max-height: 100vh; max-height: 100dvh; height: 100%; border-right: 0; }
+  .ks-gefecht-vorschau { grid-template-columns: minmax(0, 1fr); gap: var(--ks-a3); }
+  .ks-gefecht-einheiten { grid-template-columns: minmax(0, 1fr); }
+  .ks-gefecht-dialog .ks-dialog-fuss > .ks-knopf { flex: 1 1 0; }
+
+  /* Tutorial-Blase breiter und flacher, damit „Weiter“ im Bild bleibt */
+  .uitutorial-blase { width: min(30rem, 58vw); padding: var(--ks-a3) var(--ks-a4) var(--ks-a2); }
+  .uitutorial-kopf { margin-bottom: var(--ks-a1); }
+  .uitutorial-text { line-height: 1.3; }
+  .uitutorial-knoepfe { flex-wrap: nowrap; margin-top: var(--ks-a2); }
+  .uitutorial-knoepfe > .ks-knopf { flex: 1 1 auto; min-width: 0; padding-inline: var(--ks-a3); }
+}

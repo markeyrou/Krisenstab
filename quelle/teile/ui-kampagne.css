@@ -1,0 +1,105 @@
+/* ===== UI-KAMPAGNE: Dialoge 'kampagne', 'gegner', 'chronik', Feld „Russland“ in der Leiste, Endbildschirm (Präfix ks-kmp-) ===== */
+
+/* ---------- Feld „Russland“ in der Kopfleiste ---------- */
+.ks-kmp-leiste { display: flex; }
+.ks-kmp-leiste[hidden] { display: none; }
+.ks-kmp-feld { position: relative; min-height: var(--ks-knopf-hoehe); color: var(--ks-text); font: inherit; box-shadow: inset 0 0 0 1px var(--ks-linie); }
+.ks-kmp-feld .ks-kennzahl-symbol { color: var(--ks-ru-hell); }
+.ks-kmp-feld .ks-balken { min-width: 4.5rem; }
+.ks-kmp-feld:focus-visible { outline: 3px solid var(--ks-fokus); outline-offset: 2px; }
+
+/* ---------- Gemeinsames ---------- */
+.ks-kmp-dialog .ks-dialog-inhalt { display: flex; flex-direction: column; gap: var(--ks-a4); }
+.ks-kmp-dialog .ks-dialog-inhalt > p { margin: 0; }
+.ks-kmp-abschnitt { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-kmp-abschnitt > h3, .ks-kmp-abschnitt > p { margin: 0; }
+.ks-kmp-folgen { display: flex; flex-wrap: wrap; gap: var(--ks-a2); margin: 0; padding: 0; list-style: none; }
+.ks-kmp-folgen > li { font-size: var(--ks-s-klein); white-space: normal; text-align: left; }
+.ks-kmp-optionen > *, .ks-kmp-wahlliste > li, .ks-kmp-wahlliste .ks-wahl { min-width: 0; }
+.ks-kmp-fehler { margin: 0; }
+.ks-kmp-hinweis { align-self: center; font-size: var(--ks-s-klein); }
+
+/* ---------- Kampagne ---------- */
+.ks-kmp-einleitung { display: flex; flex-direction: column; gap: var(--ks-a3); }
+.ks-kmp-einleitung > p { margin: 0; }
+.ks-kmp-jahr { margin: 0; font-size: var(--ks-s-klein); font-weight: 650; color: var(--ks-gold); letter-spacing: 0.02em; }
+.ks-kmp-kopf { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-kmp-punkte { display: flex; gap: var(--ks-a1); margin: 0; padding: 0; list-style: none; }
+.ks-kmp-punkt { flex: 1 1 0; height: 0.45rem; border-radius: var(--ks-rund); background: var(--ks-flaeche-3); }
+.ks-kmp-punkt-fertig { background: var(--ks-ua-hell); }
+.ks-kmp-punkt-jetzt { background: var(--ks-gold); }
+.ks-kmp-frage { margin: 0; }
+.ks-kmp-text { margin: 0; color: var(--ks-text-2); }
+.ks-kmp-optionen { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ks-a3); }
+.ks-kmp-option { gap: var(--ks-a3); min-height: 8rem; justify-content: flex-start; }
+.ks-kmp-gewaehlt { display: inline-flex; align-items: center; gap: var(--ks-a1); margin-top: auto; font-size: var(--ks-s-klein); font-weight: 650; color: var(--ks-gold); }
+.ks-kmp-wahlliste { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ks-a2); margin: 0; padding: 0; list-style: none; }
+.ks-kmp-zeile { flex-direction: row; align-items: center; gap: var(--ks-a3); padding: var(--ks-a2) var(--ks-a3); }
+.ks-kmp-zeile .ks-wahl-titel { font-size: var(--ks-s-normal); }
+.ks-kmp-zeile-jahr { flex: none; font-size: var(--ks-s-gross); font-weight: 700; color: var(--ks-gold); font-variant-numeric: tabular-nums; }
+.ks-kmp-zeile-text { display: flex; flex-direction: column; min-width: 0; }
+.ks-kmp-gruppe { display: flex; flex-direction: column; gap: var(--ks-a1); }
+.ks-kmp-gruppe + .ks-kmp-gruppe { padding-top: var(--ks-a2); border-top: 1px solid var(--ks-linie); }
+.ks-kmp-quelle { margin: 0; font-size: var(--ks-s-klein); font-weight: 650; color: var(--ks-text-2); }
+.ks-kmp-laenge { display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-kmp-laenge > h3, .ks-kmp-laenge > p { margin: 0; }
+.ks-kmp-segment { align-self: flex-start; flex-wrap: wrap; }
+.ks-kmp-segment > button { min-height: var(--ks-knopf-hoehe); }
+
+/* ---------- Gegner ---------- */
+.ks-kmp-gegner-kopf { display: flex; align-items: center; gap: var(--ks-a5); }
+.ks-kmp-gross { display: flex; flex-direction: column; align-items: center; }
+.ks-kmp-gegner-stufe { flex: 1; display: flex; flex-direction: column; gap: var(--ks-a2); min-width: 0; }
+.ks-kmp-gegner-stufe > p { margin: 0; }
+.ks-kmp-chip { align-self: flex-start; margin: 0; }
+.ks-kmp-satz { margin: 0; }
+.ks-kmp-eskalation { display: flex; flex-direction: column; gap: var(--ks-a3); margin: 0; padding: 0; list-style: none; }
+.ks-kmp-schritt { display: flex; align-items: flex-start; gap: var(--ks-a3); }
+.ks-kmp-schritt > .ks-chip { flex: none; white-space: nowrap; font-size: var(--ks-s-klein); }
+.ks-kmp-schritt-text { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.ks-kmp-schritt-vorbei strong { color: var(--ks-text-2); }
+
+/* ---------- Chronik ---------- */
+.ks-kmp-chr-kopf, .ks-kmp-chr-zeile { display: grid; grid-template-columns: 9.5rem 11rem 1fr; gap: var(--ks-a4); align-items: start; }
+.ks-kmp-chr-kopf { margin-bottom: calc(-1 * var(--ks-a3)); padding: 0 calc(var(--ks-a3) + 1px); font-size: var(--ks-s-klein); font-weight: 650; color: var(--ks-text-2); }
+.ks-kmp-chronik { display: flex; flex-direction: column; gap: var(--ks-a2); margin: 0; padding: 0; list-style: none; }
+.ks-kmp-chr-zeile { padding: var(--ks-a3); border: 1px solid var(--ks-linie); border-radius: var(--ks-r3); background: var(--ks-flaeche); }
+.ks-kmp-chr-jetzt { border-color: var(--ks-gold); border-style: dashed; }
+.ks-kmp-chr-monat { display: flex; flex-direction: column; font-weight: 700; }
+.ks-kmp-chr-monat .ks-leise { font-weight: 400; font-size: var(--ks-s-klein); }
+.ks-kmp-chr-du { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--ks-a1); }
+.ks-kmp-chr-du .ks-balken { flex: 1 1 100%; margin-top: var(--ks-a1); }
+.ks-kmp-chr-zahl { font-size: var(--ks-s-gross); font-weight: 700; font-variant-numeric: tabular-nums; }
+.ks-kmp-chr-real { color: var(--ks-text-2); line-height: 1.4; }
+.ks-kmp-chr-fuss { margin: 0; }
+
+/* ---------- Endbildschirm ---------- */
+.ks-kmp-ende { display: flex; flex-direction: column; align-items: center; gap: var(--ks-a4); padding: 0 var(--ks-a4) var(--ks-a6); }
+.ks-kmp-ende:empty { display: none; }
+.ks-kmp-ende-fest { position: sticky; bottom: 0; z-index: 5; padding-bottom: var(--ks-a3); }
+.ks-kmp-weiter { display: flex; align-items: center; gap: var(--ks-a5); width: 100%; max-width: 64rem; padding: var(--ks-a3) var(--ks-a4); border-color: var(--ks-gold-tief); box-shadow: var(--ks-kante), var(--ks-schatten-3); }
+.ks-kmp-weiter-knoepfe { flex: none; display: flex; align-items: center; gap: var(--ks-a3); }
+.ks-kmp-weiter-text { flex: 1; display: flex; flex-direction: column; gap: var(--ks-a2); }
+.ks-kmp-weiter-text > * { margin: 0; }
+.ks-kmp-weiter .ks-knopf { flex: none; }
+.ks-kmp-ende-reihe { display: flex; justify-content: center; width: 100%; max-width: 60rem; }
+
+/* ---------- Handy ---------- */
+@media (max-width: 640px) {
+  .ks-kmp-leiste { flex: 1 1 100%; }
+  .ks-kmp-feld { width: 100%; grid-template-columns: auto auto 1fr; grid-template-areas: "symbol zahl balken" "symbol wort balken"; padding-block: var(--ks-a1); }
+  .ks-kmp-feld .ks-kennzahl-symbol { width: 1.8rem; height: 1.8rem; }
+  .ks-kmp-feld .ks-balken { margin: 0 0 0 var(--ks-a3); align-self: center; }
+  .ks-kmp-optionen, .ks-kmp-wahlliste { grid-template-columns: 1fr; }
+  .ks-kmp-option { min-height: 0; }
+  .ks-kmp-gegner-kopf { gap: var(--ks-a4); }
+  .ks-kmp-chr-kopf { display: none; }
+  .ks-kmp-chr-zeile { grid-template-columns: 1fr auto; gap: var(--ks-a2) var(--ks-a3); }
+  .ks-kmp-chr-du { justify-content: flex-end; text-align: right; }
+  .ks-kmp-chr-du .ks-balken { display: none; }
+  .ks-kmp-chr-real { grid-column: 1 / -1; }
+  .ks-kmp-weiter { flex-direction: column; align-items: stretch; gap: var(--ks-a3); }
+  .ks-kmp-weiter-text .ks-text { display: none; }
+  .ks-kmp-weiter-knoepfe { flex-direction: column-reverse; align-items: stretch; }
+  .ks-kmp-ende { padding-inline: var(--ks-a2); }
+}

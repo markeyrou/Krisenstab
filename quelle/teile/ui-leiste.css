@@ -1,0 +1,139 @@
+/* ===== UI-LEISTE: Kopfleiste, Befehlszeile, Meldung, Dialog 'kennzahl' (Präfix ks-leiste-) ===== */
+
+/* ---------- Kopfleiste ---------- */
+#ks-leiste { align-items: center; min-height: 4rem; container: ksleiste / inline-size; }
+/* Wird es eng (große Schrift oder schmales Fenster), fallen erst „von 100“ und der Zuwachs weg, dann die Symbole.
+   Die Breite der Leiste zählt in rem, die Regeln greifen also auch bei Schrift „Groß“ und „Riesig“ rechtzeitig. */
+@container ksleiste (max-width: 72rem) {
+  .ks-leiste-von { display: none; }
+  .ks-leiste-kz.ks-kennzahl { min-width: 0; padding-inline: var(--ks-a2); }
+  .ks-leiste-kz .ks-balken { min-width: 3rem; }
+  .ks-leiste-zusatz .ks-balken { min-width: 0; }
+}
+@container ksleiste (max-width: 62rem) {
+  .ks-leiste-kritisch { display: none; }   /* der rote Rahmen sagt es schon */
+  .ks-leiste-kz .ks-kennzahl-symbol { display: none; }
+  .ks-leiste-kz.ks-kennzahl { grid-template-columns: 1fr; grid-template-areas: "zahl" "wort" "balken"; }
+  .ks-leiste-menue .ks-leiste-taste { display: none; }
+  .ks-leiste-datum { padding: 0 var(--ks-a2); }
+}
+.ks-leiste-zahlen { display: flex; align-items: stretch; gap: var(--ks-a2); min-width: 0; }
+.ks-leiste-kz { position: relative; min-height: var(--ks-knopf-hoehe); color: var(--ks-text); font: inherit; }
+.ks-leiste-kz-innen { display: contents; }
+.ks-leiste-kz.ks-kennzahl-warnung { box-shadow: inset 0 0 0 2px var(--ks-schlecht); background: var(--ks-schlecht-flaeche); }
+.ks-leiste-kz:focus-visible { outline: 3px solid var(--ks-fokus); outline-offset: 2px; }
+.ks-leiste-von { margin-left: 0.35em; font-size: var(--ks-s-klein); font-weight: 500; color: var(--ks-text-2); }
+.ks-leiste-kz .ks-balken { grid-area: balken; margin-top: 0.35rem; min-width: 4.5rem; }
+/* kurzes „+3“ / „−5“ bei Änderungen */
+.ks-leiste-blitz {
+  /* hängt unter der Kennzahl über dem Kartenrand, damit es keine Zahl verdeckt */
+  position: absolute; left: var(--ks-a3); top: calc(100% + 0.1rem); z-index: 2; white-space: nowrap;
+  padding: 0 var(--ks-a2); border-radius: var(--ks-rund); background: var(--ks-grund); box-shadow: var(--ks-schatten-1);
+  font-size: var(--ks-s-gross); font-weight: 800; pointer-events: none;
+  animation: ks-leiste-blitz 1.6s var(--ks-kurve) forwards;
+}
+@keyframes ks-leiste-blitz {
+  0% { opacity: 0; transform: translateY(-0.6rem) scale(0.8); }
+  15% { opacity: 1; transform: translateY(0) scale(1.08); }
+  70% { opacity: 1; transform: translateY(0.2rem) scale(1); }
+  100% { opacity: 0; transform: translateY(0.9rem); }
+}
+.ks-leiste-zusatz { display: flex; align-items: center; gap: var(--ks-a2); }
+.ks-leiste-zusatz:empty { display: none; }
+.ks-leiste-datum { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; padding: 0 var(--ks-a3); line-height: 1.2; white-space: nowrap; }
+.ks-leiste-monat { font-family: var(--ks-titel-familie); font-size: var(--ks-s-gross); font-weight: 700; color: var(--ks-text); }
+.ks-leiste-rundenzahl { font-size: var(--ks-s-klein); color: var(--ks-text-2); }
+.ks-leiste-menue { flex: none; }
+.ks-leiste-taste {
+  display: inline-block; margin-left: 0.15rem; padding: 0 0.35rem;
+  border: 1px solid currentColor; border-radius: var(--ks-r1);
+  font-family: inherit; font-size: var(--ks-s-klein); font-weight: 600; line-height: 1.35; color: inherit; background: transparent;
+}
+
+/* ---------- Befehlszeile ---------- */
+#ks-befehle {
+  display: flex; align-items: center; gap: var(--ks-a3);
+  padding: var(--ks-a2) var(--ks-a3);
+  border-top: 1px solid var(--ks-linie);
+  background: linear-gradient(180deg, var(--ks-flaeche), #111a26);
+  box-shadow: var(--ks-schatten-2);
+}
+#ks-befehle:empty { display: none; }
+.ks-leiste-berater {
+  flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: var(--ks-a3);
+  min-height: var(--ks-knopf-hoehe); padding: var(--ks-a2) var(--ks-a3);
+  border: 1px solid var(--ks-linie); border-radius: var(--ks-r2);
+  background: var(--ks-flaeche-2); color: var(--ks-text);
+  font: inherit; font-weight: 400; line-height: 1.3; text-align: left;
+  transition: border-color var(--ks-tempo), background-color var(--ks-tempo);
+}
+button.ks-leiste-berater[data-akt] { cursor: pointer; }
+button.ks-leiste-berater[data-akt]:hover { background: var(--ks-flaeche-3); }
+button.ks-leiste-berater[aria-disabled="true"] { cursor: default; }
+.ks-leiste-berater:focus-visible { outline: 3px solid var(--ks-fokus); outline-offset: 2px; }
+.ks-leiste-berater-leer { visibility: hidden; }
+.ks-leiste-berater-wichtig { border-color: var(--ks-gold); box-shadow: 0 0 0 1px var(--ks-gold), var(--ks-kante); background: #2b250f; }
+.ks-leiste-berater-symbol { flex: none; display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: var(--ks-r1); background: var(--ks-flaeche-3); color: var(--ks-ua-hell); }
+.ks-leiste-berater-wichtig .ks-leiste-berater-symbol { color: var(--ks-gold); background: var(--ks-grund); }
+.ks-leiste-berater-text { min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ks-leiste-berater-text strong { font-weight: 700; }
+.ks-leiste-gegnerzug { border-color: var(--ks-ru-hell); }
+.ks-leiste-gegnerzug .ks-leiste-berater-symbol { color: var(--ks-ru-hell); }
+.ks-leiste-knoepfe { flex: none; display: flex; align-items: center; gap: var(--ks-a3); }
+.ks-leiste-knopf { position: relative; min-width: 7.5rem; }
+.ks-leiste-knopf-zeile { display: inline-flex; align-items: center; gap: var(--ks-a2); }
+.ks-leiste-stab-wort { color: var(--ks-gold-hell); font-weight: 600; }
+/* Gegnerzug: ui-bericht zeigt sein eigenes Band darüber, diese Zeile hält nur die Höhe */
+#ks-befehle.ks-leiste-gz-verdeckt > * { visibility: hidden; }
+.ks-leiste-runde { min-width: 13rem; min-height: max(64px, 3.5rem); }
+.ks-leiste-runde .ks-knopf-neben { font-weight: 600; }
+.ks-leiste-punkt {
+  position: absolute; top: 0.45rem; right: 0.45rem; width: 0.7rem; height: 0.7rem;
+  border-radius: var(--ks-rund); background: var(--ks-gold); box-shadow: 0 0 0 2px var(--ks-grund);
+}
+
+/* ---------- Meldung (Platz über dem unteren Block) ---------- */
+.ks-leiste-meldung { box-shadow: var(--ks-schatten-2); animation: ks-ein-heben var(--ks-tempo-lang) var(--ks-kurve); transition: box-shadow var(--ks-tempo-lang), padding var(--ks-tempo-lang); }
+.ks-leiste-meldung-alt { box-shadow: var(--ks-schatten-1); padding-block: var(--ks-a2); }
+
+/* ---------- Dialog 'kennzahl' ---------- */
+.ks-leiste-kd { display: flex; flex-direction: column; gap: var(--ks-a4); }
+.ks-leiste-kd-kopf { display: flex; align-items: center; gap: var(--ks-a3); }
+.ks-leiste-kd-symbol { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--ks-r2); background: var(--ks-flaeche-2); color: var(--ks-gold); }
+.ks-leiste-kd-zahl { font-size: var(--ks-s-riesig); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.ks-leiste-kd-kopf.ks-kennzahl-warnung .ks-leiste-kd-zahl, .ks-leiste-kd-kopf.ks-kennzahl-warnung .ks-leiste-kd-symbol { color: var(--ks-schlecht); }
+.ks-leiste-teile { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ks-linie); }
+.ks-leiste-teil { display: flex; justify-content: space-between; align-items: baseline; gap: var(--ks-a4); padding: var(--ks-a2) 0; border-bottom: 1px solid var(--ks-linie); }
+.ks-leiste-teil strong { font-size: var(--ks-s-gross); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ks-leiste-kd-fazit { margin: 0; color: var(--ks-text-2); }
+
+/* ---------- mittlere Breiten ---------- */
+@media (max-width: 1100px) {
+  .ks-leiste-knopf { min-width: 0; padding-inline: 0.9rem; }
+  .ks-leiste-runde { min-width: 11rem; }
+  .ks-leiste-kz .ks-balken { min-width: 3rem; }
+}
+
+/* ---------- Handy (Hochformat) ---------- */
+@media (max-width: 640px) {
+  .ks-leiste-taste { display: none; }
+  #ks-leiste { flex-wrap: wrap; row-gap: var(--ks-a1); padding: var(--ks-a1) var(--ks-a2); }
+  .ks-leiste-datum { order: -2; flex: 1 1 0; min-width: 0; margin: 0; align-items: flex-start; padding: 0 var(--ks-a2); }
+  .ks-leiste-menue { order: -1; padding-inline: 0.9rem; }
+  .ks-leiste-zahlen { order: 0; flex: 1 1 100%; gap: var(--ks-a1); }
+  .ks-leiste-zusatz { order: 1; flex: 1 1 100%; justify-content: center; }
+  .ks-leiste-kz .ks-balken { min-width: 0; }
+  .ks-leiste-kz.ks-kennzahl { overflow: hidden; padding-inline: 0; }
+  .ks-leiste-kritisch { display: none; }
+  #ks-leiste .ks-leiste-von { display: none; }
+  .ks-leiste-blitz { left: 50%; margin-left: -1.2rem; font-size: var(--ks-s-normal); }
+  #ks-befehle { flex-wrap: wrap; gap: var(--ks-a2); padding: var(--ks-a2); }
+  .ks-leiste-berater { flex: 1 1 100%; }
+  #ks-befehle.ks-leiste-mit-auswahl .ks-leiste-berater { display: none; }
+  .ks-leiste-knoepfe { flex: 1 1 100%; gap: var(--ks-a2); }
+  .ks-leiste-knopf { flex: 1 1 0; min-width: 0; padding-inline: var(--ks-a2); }
+  .ks-leiste-knopf svg { display: none; }
+  .ks-leiste-runde { flex: 1.5 1 0; min-width: 0; padding-inline: var(--ks-a2); font-size: var(--ks-s-normal); }
+  .ks-leiste-punkt { top: 0.3rem; right: 0.3rem; }
+}
+@media (pointer: coarse) { .ks-leiste-taste { display: none; } }
